@@ -57,7 +57,7 @@ const CATEGORIES = {
 };
 
 const CATEGORY_ICONS = { focus: '🎯', health: '🍋', learning: '📚', mindset: '🧠', recovery: '🌙', discipline: '⚡' };
-const HABIT_ICONS = ['🎯','⚡','🔥','✨','💎','🌟','🚀','🧠','📚','📖','✍️','📝','💡','🎓','🗣️','🌍','💻','🎨','🎵','🎧','🏃','🚴','🏋️','🧘','💪','🥗','🍎','💧','🫧','🌿','🍀','🌱','🌸','🌻','☀️','🌙','😴','🛌','🧹','🧺','🧼','🪥','🧴','🤝','❤️','💜','🩵','🧡','💛','🤍','🖤','🏆','📈','🛠️','🧩','⏳','🕯️','🪴','🧊','🍊','🍓','🥝','🫐','🍇','🥑','🌈','🦋','🐝','🦁','🐢','📅','⏰','🧘‍♀️','🧘‍♂️','🧑‍💻','🧑‍🎓','🧑‍🍳','🧑‍🚀','🧑‍🎨','🧑‍🏫','🧑‍🔬','🧑‍⚕️','🧑‍🌾','🧑‍🔧','🧑‍🏭','🧑‍🚒','🧑‍✈️','🧑‍⚖️','🧑‍💼','🧑‍🎤','🧑‍🎄','🫶','💫','🌤️','🌧️','🌊','🏔️','🌳','🌵','🌼','🪷','🪻','🍀','🥑','🥕','🥦','🍵','☕','🥛','🍯','🥜','🍉','🍌','🍍','🍒','🥥','🫒','🍞','🥚','🧀','🍱','🥣','🍽️','🚶','🧗','🏊','⚽','🏀','🎾','🏸','🥇','🥈','🥉','🎖️','🎁','📌','📍','🗓️','📓','📔','📒','📕','📗','📘','📙','📚','🔖','🖊️','🖋️','✏️','🖍️','📐','📏','🧮','🔬','🔭','🧪','🧬','🧠','💭','💤','🧘‍♀️','🧘‍♂️','🛏️','🧺','🧽','🧴','🪒','🪮','🧹','🪣','🪟','🧯','🪴','🌱','🌿','🍃','🌾','🌲','🌳','🌴','🌵','🌷','🌹','🥀','🌺','🌻','🌼','🌸','🪻','🪷','🦋','🐞','🐬','🐳','🦉','🦊','🐼','🐨','🐸','🐙','🦄','🐈','🐕','🐢','🦜','🐝','🪺','🪸','⭐','🌙','☀️','🌈','☁️','❄️','⚡','💧','🔥','🕊️','🪄','🔮','🎨','🎼','🎹','🎸','🎻','🥁','🎬','📷','📹','🎮','🕹️','♟️','🧩','🪁','🧸','🪀','🎯','🎳','🎲','🪇','🎤','🎧','📻','📺','💻','🖥️','⌨️','🖱️','📱','🔋','🔌','🛜','🧭','🗺️','🚲','🛴','🚗','🚆','✈️','🚀','⛵','🏕️','⛺','🏡','🏙️','🌆','🌅','🌄','🏖️','🏞️','🏛️','🗽','🕌','⛪','🛕','🏰','🗼','🧱','🛠️','🔧','⚙️','🔩','🧰','🪛','🪚','📦','📫','📬','📮','🔒','🔑','🛡️','❤️‍🩹','💖','💗','💓','💞','💝','🤍','🩷','🩵','💜','💙','💚','💛','🧡','❤️','🖤','🤎','💯','✅','☑️','✔️','➕','➖','✖️','➗','♻️','🔔','🔕','📣','📢','💬','🗨️','📝','📊','📈','📉','💰','💡','🏅','🏆'];
+const HABIT_ICONS = ['🎯','⚡','🔥','✨','💎','🌟','🚀','🧠','📚','📖','✍️','📝','💡','🎓','🗣️','🌍','💻','🎨','🎵','🎧','🏃','🚴','🏋️','🧘','💪','🥗','🍎','💧','🫧','🌿','🍀','🌱','🌸','🌻','☀️','🌙','😴','🛌','🧹','🧺','🧼','🪥','🧴','🧘‍♂️','🧘‍♀️','🤝','❤️','💜','🩵','🧡','💛','🤍','🖤','🏆','📈','🛠️','🧩','⏳','🕯️','🪴','🧊','🍊','🍋','🍓','🥝','🫐','🍇','🥑','🌈','🦋','🐝','🦁','🐢'];
 const HABIT_COLORS = [
   '#D4F34A','#70D6FF','#FF9F68','#C7A6FF','#FF83A8','#72DFB2','#F5CF67',
   '#DFFF00','#CCFF00','#B6FF00','#A2FF00','#8CFF00','#C6FF3D','#E8FF4A','#F5FF00',
@@ -88,22 +88,8 @@ function normalizeHabitColor(color) {
   return HABIT_COLORS.includes(value.toUpperCase()) ? value.toUpperCase() : DEFAULT_HABIT_COLOR;
 }
 
-function habitContrastInk(color) {
-  const hex = normalizeHabitColor(color).replace('#', '');
-  const channels = hex.length === 3
-    ? hex.split('').map(value => parseInt(value + value, 16))
-    : [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16));
-  const linear = channels.map(value => {
-    const channel = value / 255;
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-  });
-  const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-  return luminance > 0.42 ? '#151515' : '#ffffff';
-}
-
 function habitAccent(habit) {
-  const accent = normalizeHabitColor(habit?.color ?? habit?.habitColor);
-  return `--habit-accent:${accent};--habit-check-ink:${habitContrastInk(accent)}`;
+  return `--habit-accent:${normalizeHabitColor(habit?.color ?? habit?.habitColor)}`;
 }
 
 const DAY_NAMES = ['Du', 'Se', 'Cho', 'Pay', 'Ju', 'Shan', 'Yak'];
@@ -117,8 +103,7 @@ const DEFAULT_STATE = () => ({
   settings: {
     focusMinutes: 25,
     shortMinutes: 5,
-    longMinutes: 15,
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+    longMinutes: 15
   },
   pomodoro: {
     mode: 'focus',
@@ -273,8 +258,7 @@ function normalizeState(raw) {
     longMinutes: clampInt(
       settings.longMinutes ?? settings.longBreakMinutes ?? 15,
       1, 60, 15
-    ),
-    timeZone: isValidTimeZone(settings.timeZone) ? settings.timeZone : (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')
+    )
   };
 
   const rawMode = raw.pomodoro?.mode;
@@ -536,60 +520,19 @@ function toggleCheck(habitId, date) {
 /* ==============================
    COMPLETION CELEBRATION
 ============================== */
-/* ==============================
-   PREMIUM DISCIPLINE CELEBRATION
-   Original layered chime built with Web Audio (not a copy of Apple's sound).
-============================== */
-let vertexCelebrationContext = null;
-function playCelebrationAudio(volume = 0.58) {
+function playCelebrationAudio(volume = 0.58, kind = 'success') {
+  const uiPrefs = window.VertexUIPrefs;
+  if (uiPrefs && (kind === 'achievement' ? !uiPrefs.playAchievement() : !uiPrefs.playSuccess())) return;
   try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    const ctx = vertexCelebrationContext || (vertexCelebrationContext = new AudioContextClass());
-    const startAt = ctx.currentTime + 0.035;
-    const master = ctx.createGain();
-    master.gain.setValueAtTime(Math.max(0.02, Math.min(0.8, volume)) * 0.42, startAt);
-    master.connect(ctx.destination);
-
-    // Clean crystal-like chord: soft fundamental + bright upper partials.
-    const notes = [
-      { f: 659.25, t: 0.00, d: 1.45, g: 0.34 },
-      { f: 830.61, t: 0.045, d: 1.25, g: 0.23 },
-      { f: 987.77, t: 0.105, d: 1.10, g: 0.18 },
-      { f: 1318.51, t: 0.18, d: 1.65, g: 0.12 },
-      { f: 1975.53, t: 0.22, d: 1.25, g: 0.055 }
-    ];
-    notes.forEach((note, index) => {
-      const osc = ctx.createOscillator();
-      const env = ctx.createGain();
-      const tone = ctx.createBiquadFilter();
-      osc.type = index === 4 ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(note.f, startAt + note.t);
-      tone.type = 'lowpass';
-      tone.frequency.setValueAtTime(index === 4 ? 4200 : 6200, startAt);
-      env.gain.setValueAtTime(0.0001, startAt + note.t);
-      env.gain.exponentialRampToValueAtTime(note.g, startAt + note.t + 0.018);
-      env.gain.exponentialRampToValueAtTime(0.0001, startAt + note.t + note.d);
-      osc.connect(tone); tone.connect(env); env.connect(master);
-      osc.start(startAt + note.t);
-      osc.stop(startAt + note.t + note.d + 0.04);
-      osc.addEventListener?.('ended', () => { osc.disconnect(); tone.disconnect(); env.disconnect(); });
-    });
-
-    // Gentle high shimmer, kept quiet so it stays crisp rather than hissy.
-    const shimmer = ctx.createOscillator();
-    const shimmerEnv = ctx.createGain();
-    shimmer.type = 'sine';
-    shimmer.frequency.setValueAtTime(2637, startAt + 0.12);
-    shimmerEnv.gain.setValueAtTime(0.0001, startAt + 0.12);
-    shimmerEnv.gain.exponentialRampToValueAtTime(0.018, startAt + 0.16);
-    shimmerEnv.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.95);
-    shimmer.connect(shimmerEnv); shimmerEnv.connect(master);
-    shimmer.start(startAt + 0.12); shimmer.stop(startAt + 1.0);
-    window.setTimeout(() => { try { master.disconnect(); } catch (_) {} }, 2200);
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const sound = new Audio('./celebration.wav');
+    sound.volume = Math.min(1, volume * (uiPrefs ? uiPrefs.getVolume() : 0.35));
+    sound.preload = 'auto';
+    const playback = sound.play();
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(error => console.warn('Celebration sound could not play:', error));
+    }
   } catch (error) {
-    console.warn('Celebration chime could not play:', error);
+    console.warn('Celebration sound could not play:', error);
   }
 }
 
@@ -598,50 +541,54 @@ function playCompletionSound() {
 }
 
 function showConfetti(options = {}) {
+  if (document.documentElement.classList.contains('vertex-reduced-motion') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const previous = document.querySelector('.vertex-celebration');
   if (previous) previous.remove();
 
   const milestone = Boolean(options.milestone);
   const overlay = document.createElement('div');
-  overlay.className = `vertex-celebration vertex-discipline-celebration${milestone ? ' vertex-celebration-milestone' : ''}`;
+  overlay.className = `vertex-celebration${milestone ? ' vertex-celebration-milestone' : ''}`;
   overlay.setAttribute('aria-hidden', 'true');
 
   const fragment = document.createDocumentFragment();
-  const stickers = [
-    { icon: '🏋️', label: 'Kuch' },
-    { icon: '💪', label: 'Intizom' },
-    { icon: '🥇', label: 'Maqsad' },
-    { icon: '🎯', label: 'Fokus' },
-    { icon: '🛡️', label: 'Matonat' },
-    { icon: '🏃', label: 'Harakat' },
-    { icon: '🔥', label: 'Shijoat' },
-    { icon: '⛰️', label: 'O‘sish' },
-    { icon: '⚡', label: 'Quvvat' },
-    { icon: '🏆', label: 'G‘alaba' }
+  const palette = [
+    ['#ff304f','#ff8a9b','#b90d35'],['#ff8c00','#ffd166','#c65300'],
+    ['#ffe600','#fff4a3','#c49a00'],['#35d07f','#a4ffd0','#087c49'],
+    ['#00c8ff','#a4efff','#087ca8'],['#4169ff','#b9c8ff','#1e319c'],
+    ['#9b5de5','#e0b8ff','#55249a'],['#f72585','#ffc1df','#a90d55'],
+    ['#ffffff','#e9f2ff','#9aa9bd'],['#d8a84e','#fff0a6','#8d5d16']
   ];
-  const count = milestone ? 24 : 16;
-  for (let i = 0; i < count; i += 1) {
-    const sticker = stickers[Math.floor(Math.random() * stickers.length)];
-    const piece = document.createElement('span');
-    piece.className = 'vertex-discipline-sticker';
-    piece.textContent = sticker.icon;
-    piece.title = sticker.label;
-    piece.style.setProperty('--x', `${5 + Math.random() * 90}vw`);
-    piece.style.setProperty('--delay', `${Math.random() * 0.55}s`);
-    piece.style.setProperty('--duration', `${3.8 + Math.random() * 1.8}s`);
-    piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 100}px`);
-    piece.style.setProperty('--spin', `${Math.round(Math.random() * 42 - 21)}deg`);
-    piece.style.setProperty('--size', `${36 + Math.random() * 18}px`);
+  const shapes=['paper','strip','circle','triangle','diamond','foil'];
+  const isSmallDevice = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+  const pieces = milestone ? (isSmallDevice ? 360 : 480) : (isSmallDevice ? 280 : 380);
+  for(let i=0;i<pieces;i+=1){
+    const piece=document.createElement('span');
+    const colors=palette[Math.floor(Math.random()*palette.length)];
+    const foil=Math.random()<0.19;
+    piece.className='vertex-confetti-piece';
+    piece.style.setProperty('--burst-x',`${(Math.random()-0.5)*(isSmallDevice?94:112)}vw`);
+    piece.style.setProperty('--burst-y',`${-55+Math.random()*78}vh`);
+    piece.style.setProperty('--air-x',`${(Math.random()-0.5)*110}px`);
+    piece.style.setProperty('--delay',`${Math.random()*(milestone?0.42:0.32)}s`);
+    piece.style.setProperty('--duration',`${11.5+Math.random()*2}s`);
+    piece.style.setProperty('--drift',`${(Math.random()-0.5)*130}px`);
+    piece.style.setProperty('--sway',`${35+Math.random()*55}px`);
+    piece.style.setProperty('--spin',`${Math.round(Math.random()*1440-720)}deg`);
+    piece.style.setProperty('--size',`${5+Math.random()*(milestone?9:7)}px`);
+    piece.style.setProperty('--c1',foil?'#ffffff':colors[0]);
+    piece.style.setProperty('--c2',colors[1]);
+    piece.style.setProperty('--c3',foil?'#fff8d6':colors[2]);
+    piece.dataset.shape=foil?'foil':shapes[Math.floor(Math.random()*(shapes.length-1))];
+    if(milestone)piece.dataset.milestone='true';
     fragment.appendChild(piece);
   }
-
   overlay.appendChild(fragment);
   document.body.appendChild(overlay);
-  window.setTimeout(() => overlay.remove(), milestone ? 6500 : 6000);
+  window.setTimeout(() => { if (overlay.isConnected) overlay.remove(); }, milestone ? 17500 : 16500);
 }
 
 function playMilestoneSound() {
-  playCelebrationAudio(0.68);
+  playCelebrationAudio(0.68, 'achievement');
 }
 
 function celebrateCompletion(message = 'Ajoyib! Vazifa bajarildi!') {
@@ -733,7 +680,9 @@ function goTo(page) {
     element.classList.toggle('active', element.id === `page-${page}`);
   });
   $$('.nav-item[data-page]').forEach(button => {
-    button.classList.toggle('active', button.dataset.page === page);
+    const isActive = button.dataset.page === page;
+    button.classList.toggle('active', isActive);
+    if (isActive) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   });
   const names = {
     dashboard: 'UMUMIY KO‘RINISH',
@@ -876,13 +825,33 @@ function renderHeader() {
       : 'Xayrli kech, ' + name + '!';
 }
 
+function animateVertexPercent(element, target) {
+  if (!element) return;
+  const previous = Number.parseInt(element.textContent, 10);
+  const start = Number.isFinite(previous) ? previous : 0;
+  const end = Math.max(0, Math.min(100, Number(target) || 0));
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('vertex-reduced-motion')) {
+    element.textContent = end + '%';
+    return;
+  }
+  const duration = 650;
+  const started = performance.now();
+  const tick = now => {
+    const progress = Math.min(1, (now - started) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = Math.round(start + (end - start) * eased) + '%';
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 function renderStats() {
   const active = activeHabits();
   const done = doneCountOn(today());
   const percent = todayRate();
   const xp = xpTotal();
   const level = Math.floor(xp / 100) + 1;
-  $('#todayPercent').textContent = percent + '%';
+  animateVertexPercent($('#todayPercent'), percent);
   $('#todayDoneText').textContent = `${done} / ${active.length} bajarildi`;
   $('#todayProgress').style.width = percent + '%';
   $('#currentStreak').innerHTML = `${currentStreak()} <small>kun</small>`;
@@ -890,8 +859,16 @@ function renderStats() {
   $('#levelLabel').textContent = `${level}-daraja · keyingi darajagacha ${100 - (xp % 100)} XP`;
   $('#levelProgress').style.width = (xp % 100) + '%';
   const adherence = rateForDays(30);
-  $('#adherenceValue').textContent = adherence + '%';
+  animateVertexPercent($('#adherenceValue'), adherence);
   $('#adherenceProgress').style.width = adherence + '%';
+  ['todayPercent','currentStreak','xpValue','adherenceValue'].forEach(id => {
+    const value = $('#' + id);
+    const card = value?.closest('.stat-card');
+    if (!card) return;
+    card.classList.remove('vertex-stat-updated');
+    void card.offsetWidth;
+    card.classList.add('vertex-stat-updated');
+  });
 }
 
 function renderWeekStrip() {
@@ -941,6 +918,8 @@ function renderDashboardTasks() {
 }
 
 
+let vertexQuoteIndexForLoad = null;
+
 function renderSmartDashboard() {
   const active = activeHabits();
   const done = doneCountOn(today());
@@ -962,83 +941,70 @@ function renderSmartDashboard() {
     { text: 'Sabr va qat’iyat bilan deyarli hamma narsaga erishish mumkin.', author: 'Benjamin Franklin' },
     { text: 'Orzularingiz yo‘nalishini ishonch bilan tanlang va hayotingizni shunga mos yashang.', author: 'Henry David Thoreau' },
     { text: 'Muvaffaqiyatli bo‘lishga emas, foydali bo‘lishga intiling.', author: 'Albert Einstein' },
-    { text: 'Intizom — maqsadlar va natijalar orasidagi ko‘prikdir.', author: 'Jim Rohn' },
-    { text: 'Boshlash uchun buyuk bo‘lish shart emas, ammo buyuk bo‘lish uchun boshlash kerak.', author: 'Zig Ziglar' },
-    { text: 'Kichik odatlar katta o‘zgarishlarga olib keladi.', author: 'James Clear' },
-    { text: 'O‘zingizni kechagidan yaxshiroq qilishga intiling.', author: 'Ernest Hemingway' },
-    { text: 'Qiyinchiliklar insonning imkoniyatlarini yuzaga chiqaradi.', author: 'Epictetus' },
-    { text: 'Harakat — barcha muvaffaqiyatlarning asosidir.', author: 'Pablo Picasso' },
-    { text: 'Vaqtingizni qadrlang: hayot aynan undan tashkil topadi.', author: 'Benjamin Franklin' },
-    { text: 'Maqsad sari sekin yurish ham to‘xtab qolishdan yaxshiroq.', author: 'Confucius' },
-    { text: 'O‘z ustingizda ishlash — eng foydali sarmoyadir.', author: 'Warren Buffett' },
-    { text: 'Bugun qilishingiz mumkin bo‘lgan ishni ortga surmang.', author: 'Benjamin Franklin' },
-    { text: 'Buyuk maqsadlarga kichik, ammo izchil qadamlar bilan erishiladi.', author: 'Bruce Lee' },
-    { text: 'Bilimning boshlanishi — o‘z bilimsizligingni anglash.', author: 'Socrates' },
-    { text: 'O‘zingni yengish — eng katta g‘alabadir.', author: 'Plato' },
-    { text: 'Biz qayta-qayta qiladigan ishlarimiz bilan shakllanamiz. Mukammallik esa odatdir.', author: 'Aristotle' },
-    { text: 'Qiyinchiliklar insonni chiniqtiradi.', author: 'Seneca' },
-    { text: 'Baxt hayot sharoitiga emas, fikrlash tarziga bog‘liq.', author: 'Marcus Aurelius' },
-    { text: 'To‘siqning o‘zi yo‘lga aylanadi.', author: 'Marcus Aurelius' },
-    { text: 'Shoshilma, lekin to‘xtama.', author: 'Johann Wolfgang von Goethe' },
-    { text: 'Bilim — kuchdir.', author: 'Francis Bacon' },
-    { text: 'O‘qish insonni to‘ldiradi, suhbat tayyorlaydi, yozish esa aniqlik beradi.', author: 'Francis Bacon' },
-    { text: 'Kelajakni bashorat qilishning eng yaxshi yo‘li — uni yaratish.', author: 'Peter Drucker' },
-    { text: 'Muvaffaqiyat — tayyorgarlik va imkoniyat uchrashgan nuqta.', author: 'Seneca' },
-    { text: 'Hech qachon xato qilmagan odam, yangi narsani sinab ko‘rmagan bo‘lishi mumkin.', author: 'Albert Einstein' },
-    { text: 'Tasavvur bilimdan muhimroq.', author: 'Albert Einstein' },
-    { text: 'Hayot velosiped haydashga o‘xshaydi: muvozanatni saqlash uchun harakatda bo‘lish kerak.', author: 'Albert Einstein' },
-    { text: 'Agar kichik ishlarni yaxshi bajarsang, katta ishlar o‘z-o‘zidan yaqinlashadi.', author: 'Dale Carnegie' },
-    { text: 'Odamlar nima deganini emas, nima qilayotganini kuzat.', author: 'Ralph Waldo Emerson' },
-    { text: 'O‘zing bo‘l; qolgan o‘rinlar band.', author: 'Oscar Wilde' },
-    { text: 'Tajriba — xatolaringga bergan noming.', author: 'Oscar Wilde' },
-    { text: 'Har bir kunni hayotingdagi eng yaxshi kunga aylantirishga intil.', author: 'Ralph Waldo Emerson' },
-    { text: 'Orzularingni kichraytirma; harakatingni kuchaytir.', author: 'Johann Wolfgang von Goethe' },
-    { text: 'Sabr achchiq, ammo mevasi shirin.', author: 'Jean-Jacques Rousseau' },
-    { text: 'O‘zgarish — hayot qonuni.', author: 'John F. Kennedy' },
-    { text: 'Buyuk ishlar kuch bilan emas, qat’iyat bilan bajariladi.', author: 'Samuel Johnson' },
-    { text: 'Muvaffaqiyatning siri — boshlash.', author: 'Mark Twain' },
-    { text: 'Yigirma yildan keyin qilmagan ishlaringdan ko‘proq afsuslanishing mumkin.', author: 'Mark Twain' },
-    { text: 'Maqsadga yetishning siri — boshlashdir.', author: 'Mark Twain' },
-    { text: 'Kelajak bugun qilayotgan ishlaringga bog‘liq.', author: 'Mahatma Gandhi' },
-    { text: 'Dunyoda ko‘rmoqchi bo‘lgan o‘zgarishingning o‘zi bo‘l.', author: 'Mahatma Gandhi' },
-    { text: 'Katta kuch oddiylikda yashaydi.', author: 'Leonardo da Vinci' },
-    { text: 'O‘rganish hech qachon aqlni charchatmaydi.', author: 'Leonardo da Vinci' },
-    { text: 'Yaxshi boshlanish — ishning yarmi.', author: 'Aristotle' },
-    { text: 'Sifat tasodif emas; u doimo ongli sa’y-harakat natijasidir.', author: 'John Ruskin' },
-    { text: 'Muvaffaqiyat — ishtiyoqni yo‘qotmasdan muvaffaqiyatsizlikdan muvaffaqiyatsizlikka o‘tishdir.', author: 'Winston Churchill' },
-    { text: 'Hech qachon, hech qachon, hech qachon taslim bo‘lma.', author: 'Winston Churchill' },
-    { text: 'Intizom — maqsad va natija orasidagi ko‘prik.', author: 'Jim Rohn' },
-    { text: 'Sen o‘zgarmasang, hech narsa o‘zgarmaydi.', author: 'Jim Rohn' },
-    { text: 'Vaqting cheklangan, uni birovning hayotini yashashga sarflama.', author: 'Steve Jobs' },
-    { text: 'Buyuk ish qilishning yagona yo‘li — qilayotgan ishingni sevish.', author: 'Steve Jobs' },
-    { text: 'Oddiylik — eng oliy murakkablik.', author: 'Leonardo da Vinci' },
-    { text: 'Ijodkorlik — intellektning zavqlanishidir.', author: 'Albert Einstein' },
-    { text: 'Muvaffaqiyatga erishish uchun avval boshlash kerak.', author: 'Zig Ziglar' },
-    { text: 'Odamlar ko‘pincha qobiliyat emas, qat’iyat yetishmagani uchun muvaffaqiyatsizlikka uchraydi.', author: 'Zig Ziglar' },
-    { text: 'Kichik intizomlar har kuni takrorlansa, katta natijalarga olib keladi.', author: 'John C. Maxwell' },
-    { text: 'Yetakchilik — lavozim emas, ta’sirdir.', author: 'John C. Maxwell' },
-    { text: 'O‘zingga ishon, shunda yo‘lning yarmi bosib o‘tiladi.', author: 'Theodore Roosevelt' },
-    { text: 'Imkoniyatlar kamdan-kam hollarda o‘z-o‘zidan keladi; ularni yaratish kerak.', author: 'George Bernard Shaw' },
-    { text: 'Hayot o‘zingni topish emas, o‘zingni yaratishdir.', author: 'George Bernard Shaw' },
-    { text: 'Aql hamma narsani biladi, donolik esa qaysi narsaga e’tibor berishni biladi.', author: 'William James' },
-    { text: 'Harakat qilmasdan turib, chegaralaringni bilmaysan.', author: 'Bruce Lee' },
-    { text: 'Muvaffaqiyatli jangchi — oddiy odam, ammo diqqatini lazerdek jamlay oladi.', author: 'Bruce Lee' },
-    { text: 'Bilim yetarli emas, uni qo‘llash kerak; istak yetarli emas, harakat qilish kerak.', author: 'Johann Wolfgang von Goethe' },
-    { text: 'O‘zgarishdan qo‘rqma; u yangi imkoniyatlar eshigidir.', author: 'Nelson Mandela' },
-    { text: 'Ta’lim — dunyoni o‘zgartirish uchun ishlatish mumkin bo‘lgan eng kuchli qurol.', author: 'Nelson Mandela' },
-    { text: 'Men hech qachon yutqazmayman: yo g‘alaba qilaman, yo o‘rganaman.', author: 'Nelson Mandela' },
-    { text: 'Muvaffaqiyat — kichik sa’y-harakatlarni kundan-kunga takrorlashdir.', author: 'Robert Collier' },
-    { text: 'O‘zingni boshqarishni o‘rgansang, hayotingni boshqarishni boshlaysan.', author: 'Plato' },
-    { text: 'Sabr — donolikning hamrohi.', author: 'Augustine of Hippo' },
-    { text: 'Vaqt eng qimmat boylikdir.', author: 'Theophrastus' },
-    { text: 'Yaxshi hayot yaxshi fikrlash va yaxshi harakat qilishdan boshlanadi.', author: 'Aristotle' }
+    { text: 'Har bir katta natija bugun qilingan kichik bir qarordan boshlanadi.', author: 'Vertex' },
+    { text: 'Intizom — kayfiyat bo‘lmagan kunlarda ham maqsad sari yurishdir.', author: 'Vertex' },
+    { text: 'Vaqtingizni qadrlang: u qayta to‘ldirib bo‘lmaydigan eng qimmat boylikdir.', author: 'Vertex' },
+    { text: 'O‘zingiz bilan kechagi o‘zingizni solishtiring — haqiqiy raqobat shu yerda.', author: 'Vertex' },
+    { text: 'Sekin yurish muammo emas; to‘xtab qolish odatga aylanishi muammo.', author: 'Vertex' },
+    { text: 'Maqsad yo‘lni ko‘rsatadi, odatlar esa sizni manzilga olib boradi.', author: 'Vertex' },
+    { text: 'Bugungi mehnat ertangi imkoniyatlar uchun poydevor bo‘ladi.', author: 'Vertex' },
+    { text: 'Mukammal vaqtni kutmang — boshlashning o‘zi vaqtni qadrli qiladi.', author: 'Vertex' },
+    { text: 'Kichik g‘alabalarni qadrlang; katta o‘zgarishlar ulardan quriladi.', author: 'Vertex' },
+    { text: 'Diqqat qayerga yo‘nalsa, natija ham ko‘pincha o‘sha yerda paydo bo‘ladi.', author: 'Vertex' },
+    { text: 'Reja sizga yo‘nalish beradi, izchillik esa masofani bosib o‘tishga yordam beradi.', author: 'Vertex' },
+    { text: 'Har kuni ozgina o‘rganish — vaqt o‘tib katta bilimga aylanadi.', author: 'Vertex' },
+    { text: 'Bahona vazifani yengillashtirmaydi; birinchi qadam esa uni boshlaydi.', author: 'Vertex' },
+    { text: 'O‘z ustingizda ishlash — kelajagingizga kiritilgan eng foydali sarmoya.', author: 'Vertex' },
+    { text: 'Natija darhol ko‘rinmasligi mumkin, ammo izchil harakat bekor ketmaydi.', author: 'Vertex' },
+    { text: 'Kuchli kunlar sizni ruhlantiradi, qiyin kunlar esa sabringizni tarbiyalaydi.', author: 'Vertex' },
+    { text: 'Maqsad katta bo‘lsa, uni kundalik kichik vazifalarga ajrating.', author: 'Vertex' },
+    { text: 'Bugun boshlagan odatingiz ertaga xarakteringizning bir qismiga aylanishi mumkin.', author: 'Vertex' },
+    { text: 'Vaqtni boshqarishdan avval, e’tiboringizni boshqarishni o‘rganing.', author: 'Vertex' },
+    { text: 'O‘sish qulaylik doirasidan tashqarida boshlanadi.', author: 'Vertex' },
+    { text: 'Xatolar — yo‘l tugaganining emas, yangi narsani o‘rganish vaqti kelganining belgisi.', author: 'Vertex' },
+    { text: 'Bir kunlik harakat kichik ko‘rinadi, ammo takrorlangan harakat hayotni o‘zgartiradi.', author: 'Vertex' },
+    { text: 'O‘zingizga bergan va’dangizni bajarish ishonchni mustahkamlaydi.', author: 'Vertex' },
+    { text: 'Shovqin ko‘p bo‘lgan joyda emas, diqqat jamlangan joyda samaradorlik o‘sadi.', author: 'Vertex' },
+    { text: 'Har bir yakunlangan vazifa — ortga emas, oldinga tashlangan qadam.', author: 'Vertex' },
+    { text: 'Orzu ilhom beradi, aniq reja esa uni amalga oshirishga yaqinlashtiradi.', author: 'Vertex' },
+    { text: 'Bugun hammasini bajarish shart emas; eng muhim ishni boshlash kifoya.', author: 'Vertex' },
+    { text: 'Sabr — kutish emas, kutayotgan paytda ham to‘g‘ri ishni davom ettirishdir.', author: 'Vertex' },
+    { text: 'O‘zingizni rivojlantirish uchun har kuni yangi imkoniyat bor.', author: 'Vertex' },
+    { text: 'Tartibli kun — xotirjam fikr va aniq ustuvorliklardan boshlanadi.', author: 'Vertex' },
+    { text: 'Muvaffaqiyat bir martalik kuchli urinishdan ko‘ra, davomli mehnatni yaxshi ko‘radi.', author: 'Vertex' },
+    { text: 'Qiyin vazifani kichik bo‘laklarga ajrating — boshlash osonlashadi.', author: 'Vertex' },
+    { text: 'O‘zingizga vaqt ajrating: bilim, sog‘lom odatlar va fikr ham parvarish talab qiladi.', author: 'Vertex' },
+    { text: 'Har kuni bir foiz yaxshilanish ham uzoq muddatda sezilarli farq yaratadi.', author: 'Vertex' },
+    { text: 'Maqsadga yetish yo‘lida tezlikdan ko‘ra yo‘nalish muhimroq.', author: 'Vertex' },
+    { text: 'Bugungi tanlovlaringiz ertangi imkoniyatlaringizni shakllantiradi.', author: 'Vertex' },
+    { text: 'O‘zingizni boshqara olsangiz, kuningizni ham yaxshiroq boshqarasiz.', author: 'Vertex' },
+    { text: 'Har bir yangi kun — kechagi tajribadan yaxshiroq foydalanish imkoniyati.', author: 'Vertex' },
+    { text: 'Natijani kutib o‘tirmang; natijaga olib boradigan jarayonni quring.', author: 'Vertex' },
+    { text: 'Bilim eshikni ochadi, mehnat esa undan o‘tishga yordam beradi.', author: 'Vertex' },
+    { text: 'Katta maqsadlar shoshqaloqlikni emas, barqarorlikni talab qiladi.', author: 'Vertex' },
+    { text: 'O‘zingizga ishoning, lekin ishonchingizni harakat bilan mustahkamlang.', author: 'Vertex' },
+    { text: 'Bugun qilishingiz mumkin bo‘lgan foydali ishni ertaga qoldirmang.', author: 'Vertex' },
+    { text: 'Har bir odat — kelajakdagi o‘zingizga yuborilgan kichik xabar.', author: 'Vertex' },
+    { text: 'Diqqatni mayda chalg‘ituvchilardan asrang; katta ishlar e’tibor bilan yaratiladi.', author: 'Vertex' },
+    { text: 'O‘zgarish birdan sodir bo‘lmaydi — u har kuni takrorlangan qarorlarda yashaydi.', author: 'Vertex' },
+    { text: 'Boshlash uchun tayyor bo‘lish shart emas; boshlash tayyorlikni shakllantiradi.', author: 'Vertex' },
+    { text: 'Bugungi mehnatingizni hech kim ko‘rmasa ham, uning natijasi bir kun ko‘rinadi.', author: 'Vertex' },
+    { text: 'O‘zingizga bergan eng yaxshi sovg‘a — rivojlanish uchun ajratilgan vaqtdir.', author: 'Vertex' },
+    { text: 'Har bir kunni maqsad bilan boshlang, minnatdorlik bilan yakunlang.', author: 'Vertex' }
   ];
-  // Mahalliy kalendar sanasi bo‘yicha indeks: UTC siljishi sabab bir iqtibos qotib qolmaydi.
-  const localDateKey = new Intl.DateTimeFormat('en-CA', {year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
-  const [quoteYear, quoteMonth, quoteDay] = localDateKey.split('-').map(Number);
-  const dayNumber = Math.floor(Date.UTC(quoteYear, quoteMonth - 1, quoteDay) / 86400000);
-  const dayIndex = ((dayNumber % quotes.length) + quotes.length) % quotes.length;
-  const dailyQuote = quotes[dayIndex];
+  // Har bir sahifa yuklanishida bitta tasodifiy iqtibos tanlanadi.
+  // Dashboard qayta chizilganda iqtibos o‘zgarmaydi; refresh bo‘lganda yangisi tanlanadi.
+  if (vertexQuoteIndexForLoad === null) {
+    let previousIndex = -1;
+    try { previousIndex = Number(sessionStorage.getItem('vertex:last-quote-index')); } catch (error) {}
+    let nextIndex = Math.floor(Math.random() * quotes.length);
+    if (quotes.length > 1 && nextIndex === previousIndex) {
+      nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length;
+    }
+    vertexQuoteIndexForLoad = nextIndex;
+    try { sessionStorage.setItem('vertex:last-quote-index', String(nextIndex)); } catch (error) {}
+  }
+  const dailyQuote = quotes[vertexQuoteIndexForLoad % quotes.length];
   $('#dailyQuote').textContent = '“' + dailyQuote.text + '”';
   const quoteAuthor = $('#dailyQuoteAuthor');
   if (quoteAuthor) quoteAuthor.textContent = '— ' + dailyQuote.author;
@@ -1218,7 +1184,88 @@ function renderProgressPrediction() {
 function renderCoachPlan(){const list=$('#coachPlanList'),summary=$('#coachPlanSummary');if(!list||!summary)return;const ranked=activeHabits().map(h=>({habit:h,pct:Math.round(getHabitLogs(h.id,shiftDate(today(),-6),today()).length/7*100)})).sort((a,b)=>a.pct-b.pct);if(!ranked.length){summary.textContent='Avval odat qo‘shing — shunda Vertex reja tuzadi.';list.innerHTML='<p>Hozircha reja tuzish uchun odatlar yo‘q.</p>';}else{const focus=ranked[0].habit;summary.textContent=`Reja eng ko‘p e’tibor talab qilayotgan “${focus.title}” odatiga asoslangan.`;const steps=['Qulay vaqtni tanlang.','Odatning kichik variantini bajaring.','Bajarilgach, Vertex’da belgilang.','Nima xalaqit berganini aniqlang.','Odatni kundalik ishga bog‘lang.','Natijani tekshirib, vaqtini moslang.','Haftani yakunlab, yangi maqsad belgilang.'];list.innerHTML=steps.map((s,i)=>`<div class="coach-plan-row"><b>${['Du','Se','Ch','Pa','Ju','Sh','Ya'][i]}</b><span>${s}</span><small>${escapeHTML(focus.title)}</small></div>`).join('');}const t=localStorage.getItem('vertex_coach_reminder_time')||'19:00';const input=$('#coachReminderTime');if(input)input.value=t;updateCoachReminderStatus();}
 function updateCoachReminderStatus(){const n=$('#coachReminderStatus');if(n)n.textContent=`Eslatma ${localStorage.getItem('vertex_coach_reminder_time')||'19:00'} ga saqlangan. Vertex ochiq bo‘lganda ko‘rinadi.`;}
 
+
+/* ==============================
+   KUNLIK E'TIBOR ESLATMASI
+============================== */
+const ENTRY_REMINDER_KEY = 'vertex_entry_reminder_dismissed_v1';
+
+function renderEntryReminder() {
+  const dashboard = $('#page-dashboard');
+  if (!dashboard) return;
+
+  let panel = $('#entryReminder');
+  const dismissed = (() => {
+    try { return sessionStorage.getItem(ENTRY_REMINDER_KEY) === today(); }
+    catch (_) { return false; }
+  })();
+
+  const missedHabits = activeHabits().filter(habit => !isChecked(habit.id, today()));
+  const overdueTasks = state.tasks.filter(task => !task.done && task.date < today());
+  const todayTasks = state.tasks.filter(task => !task.done && task.date === today());
+  const pendingTasks = [...overdueTasks, ...todayTasks];
+
+  if (dismissed || (!missedHabits.length && !pendingTasks.length)) {
+    panel?.remove();
+    return;
+  }
+
+  const habitNames = missedHabits.slice(0, 3).map(h => escapeHTML(h.title));
+  const taskNames = pendingTasks.slice(0, 3).map(t => escapeHTML(t.title));
+  const moreHabits = missedHabits.length > 3 ? ` va yana ${missedHabits.length - 3} ta` : '';
+  const moreTasks = pendingTasks.length > 3 ? ` va yana ${pendingTasks.length - 3} ta` : '';
+
+  const detailParts = [];
+  if (missedHabits.length) {
+    detailParts.push(`<span><b>${missedHabits.length} ta odat</b> bajarilmagan: ${habitNames.join(', ')}${moreHabits}</span>`);
+  }
+  if (pendingTasks.length) {
+    detailParts.push(`<span><b>${pendingTasks.length} ta vazifa</b> kutilmoqda: ${taskNames.join(', ')}${moreTasks}</span>`);
+  }
+
+  if (!panel) {
+    panel = document.createElement('section');
+    panel.id = 'entryReminder';
+    panel.className = 'entry-reminder';
+    panel.setAttribute('role', 'status');
+    panel.setAttribute('aria-live', 'polite');
+    const quote = dashboard.querySelector('.quote-banner');
+    if (quote) quote.insertAdjacentElement('afterend', panel);
+    else dashboard.prepend(panel);
+  }
+
+  panel.innerHTML = `
+    <div class="entry-reminder-icon" aria-hidden="true">◷</div>
+    <div class="entry-reminder-copy">
+      <div class="entry-reminder-kicker">VERTEX · ESLATMA</div>
+      <h2>${overdueTasks.length ? 'Tugallanmagan ishlaringiz bor' : 'Bugungi rejangiz sizni kutmoqda'}</h2>
+      <div class="entry-reminder-details">${detailParts.join('')}</div>
+    </div>
+    <div class="entry-reminder-actions">
+      ${missedHabits.length ? '<button type="button" class="button secondary" data-entry-reminder-goto="habits">Odatlarni ko‘rish</button>' : ''}
+      ${pendingTasks.length ? '<button type="button" class="button primary" data-entry-reminder-goto="planner">Vazifalarga o‘tish</button>' : ''}
+    </div>
+    <button type="button" class="entry-reminder-close" data-entry-reminder-dismiss aria-label="Eslatmani yopish">×</button>
+  `;
+}
+
+function bindEntryReminderEvents() {
+  if (document.documentElement.dataset.entryReminderBound === '1') return;
+  document.documentElement.dataset.entryReminderBound = '1';
+  document.addEventListener('click', event => {
+    const dismiss = event.target.closest('[data-entry-reminder-dismiss]');
+    if (dismiss) {
+      try { sessionStorage.setItem(ENTRY_REMINDER_KEY, today()); } catch (_) {}
+      $('#entryReminder')?.remove();
+      return;
+    }
+    const goto = event.target.closest('[data-entry-reminder-goto]');
+    if (goto) goTo(goto.dataset.entryReminderGoto);
+  });
+}
+
 function renderDashboard() {
+  renderEntryReminder();
   renderStats();
   renderSmartDashboard();
   renderSmartDailyAnalysis();
@@ -1293,62 +1340,6 @@ function renderHabits() {
    REJALASHTIRUVCHI
 ============================== */
 
-function renderYearActivityCalendar() {
-  const targets = [
-    {grid:'yearActivityGrid', months:'yearActivityMonths', summary:'yearActivitySummary', selected:'yearActivitySelected'},
-    {grid:'yearActivityGridMonths', months:'yearActivityMonthsMonths', summary:'yearActivitySummaryMonths', selected:'yearActivitySelectedMonths'}
-  ];
-  if (!targets.some(target => document.getElementById(target.grid))) return;
-  const end = parseDate(today());
-  const firstDay = new Date(end);
-  firstDay.setDate(firstDay.getDate() - 364);
-  const firstRealDate = localDateString(firstDay);
-  const start = new Date(firstDay);
-  const offset = start.getDay();
-  start.setDate(start.getDate() - offset);
-  const validHabitIds = new Set(state.habits.map(h => h.id));
-  const counts = new Map();
-  state.logs.forEach(log => {
-    if (!validHabitIds.has(log.habitId)) return;
-    counts.set(log.date, (counts.get(log.date) || 0) + 1);
-  });
-  const activeCount = state.habits.filter(h => !h.archived).length || state.habits.length;
-  const dates = [];
-  let activeDays = 0;
-  const monthLabels = [];
-  let previousMonth = -1;
-  for (let i = 0; i < 371; i++) {
-    const d = new Date(start);
-    d.setDate(start.getDate() + i);
-    const key = localDateString(d);
-    const count = counts.get(key) || 0;
-    const inRange = key >= firstRealDate && key <= today();
-    const ratio = activeCount ? count / activeCount : 0;
-    const level = count === 0 ? 0 : ratio < .25 ? 1 : ratio < .5 ? 2 : ratio < .8 ? 3 : 4;
-    if (inRange && count > 0) activeDays++;
-    if (d.getMonth() !== previousMonth && d.getFullYear() === end.getFullYear()) {
-      monthLabels.push(`<span style="grid-column:${Math.floor(i/7)+1}">${d.toLocaleDateString('uz-UZ',{month:'short'})}</span>`);
-      previousMonth = d.getMonth();
-    }
-    dates.push({key, count, level, inRange});
-  }
-  const cells = dates.map(item => {
-    const label = `${dateLabel(item.key,{day:'numeric',month:'long',year:'numeric'})}: ${item.count} ta odat bajarilgan`;
-    return `<button type="button" class="year-activity-cell activity-level-${item.level} ${item.inRange ? '' : 'outside-year'} ${item.key === plannerDate ? 'selected' : ''}" data-year-date="${item.key}" ${item.inRange ? '' : 'tabindex="-1" aria-hidden="true"'} aria-label="${escapeHTML(label)}" title="${escapeHTML(label)}" ${item.inRange ? '' : 'disabled'}></button>`;
-  }).join('');
-  targets.forEach(target => {
-    const grid = document.getElementById(target.grid);
-    if (!grid) return;
-    grid.innerHTML = cells;
-    const months = document.getElementById(target.months);
-    if (months) months.innerHTML = monthLabels.join('');
-    const summary = document.getElementById(target.summary);
-    if (summary) summary.textContent = `${activeDays} / 365 faol kun`;
-    const selected = document.getElementById(target.selected);
-    if (selected) selected.textContent = `Tanlangan sana: ${dateLabel(plannerDate,{day:'numeric',month:'short',year:'numeric'})}`;
-  });
-}
-
 function renderPlanner() {
   $('#plannerDate').value = plannerDate;
   $('#plannerDateTitle').textContent = plannerDate === today()
@@ -1375,7 +1366,6 @@ function renderPlanner() {
   `).join('');
   $('#plannerEmpty').classList.toggle('hidden', tasks.length > 0);
   $('#plannerTaskList').classList.toggle('hidden', tasks.length === 0);
-  renderYearActivityCalendar();
 }
 
 /* ==============================
@@ -1771,194 +1761,7 @@ function showCalendarMonthDetail(monthKey) {
   panel.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
-function renderWeeklyFocusPlan() {
-  const root = document.getElementById('weeklyFocusList');
-  const note = document.getElementById('weeklyFocusNote');
-  if (!root) return;
-  const habits = activeHabits();
-  if (!habits.length) {
-    root.innerHTML = '<p class="habit-stat-empty">Avval odat qo‘shing — shunda shaxsiy fokus rejangiz paydo bo‘ladi.</p>';
-    if (note) note.textContent = 'Hozircha faol odatlar mavjud emas.';
-    return;
-  }
-  const ranked = habits.map(habit => {
-    let done = 0;
-    for (let i = 0; i < 14; i++) {
-      if (isChecked(habit.id, shiftDate(today(), -i))) done++;
-    }
-    return { habit, done, rate: Math.round(done / 14 * 100) };
-  }).sort((a, b) => a.rate - b.rate || a.done - b.done).slice(0, 3);
-  root.innerHTML = ranked.map((item, index) => {
-    const accent = normalizeHabitColor(item.habit.color);
-    const advice = item.done === 0
-      ? 'Juda kichik boshlang‘ich qadam belgilang va bajarish uchun qulay vaqt tanlang.'
-      : item.rate < 35
-        ? 'Maqsadni vaqtincha soddalashtiring; haftada bir necha barqaror bajarishdan boshlang.'
-        : 'Odatni mavjud kundalik rutiningizga bog‘lang va hozirgi sur’atni mustahkamlang.';
-    return `<article class="weekly-focus-row" style="--focus-accent:${accent}">
-      <span class="weekly-focus-rank">${index + 1}</span>
-      <span class="weekly-focus-icon">${habitIcon(item.habit)}</span>
-      <div class="weekly-focus-main"><div class="weekly-focus-head"><strong>${escapeHTML(item.habit.title)}</strong><b>${item.done}/14</b></div>
-      <div class="review-track"><i style="width:${item.rate}%;background:${accent}"></i></div>
-      <small>${item.rate}% · so‘nggi 14 kun</small><p>${advice}</p></div>
-    </article>`;
-  }).join('');
-  if (note) note.textContent = `Ro‘yxat ${habits.length} ta faol odat ichidan bajarilish foizi eng past ${ranked.length} tasini ko‘rsatadi. Bu tanqid emas — keyingi kichik qadamni tanlashga yordam beruvchi kuzatuv.`;
-}
-
-function renderStreakResilience() {
-  const root = document.getElementById('streakResilienceList');
-  const note = document.getElementById('streakResilienceNote');
-  if (!root) return;
-  const habits = activeHabits();
-  if (!habits.length) {
-    root.innerHTML = '<p class="habit-stat-empty">Avval odat qo‘shing — seriyalar tahlili shu yerda ko‘rinadi.</p>';
-    if (note) note.textContent = 'Hozircha faol odatlar mavjud emas.';
-    return;
-  }
-  const rows = habits.map(habit => {
-    const streak = streakForHabit(habit.id);
-    let lastDate = null;
-    for (let i = 0; i < 366; i++) {
-      const candidate = shiftDate(today(), -i);
-      if (isChecked(habit.id, candidate)) { lastDate = candidate; break; }
-    }
-    const gap = lastDate ? Math.max(0, Math.round((parseDate(today()) - parseDate(lastDate)) / 86400000)) : null;
-    const status = streak >= 7 ? 'Mustahkam seriya' : streak >= 3 ? 'Yaxshi davom etmoqda' : streak > 0 ? 'Boshlang‘ich seriya' : lastDate ? 'Qayta boshlash mumkin' : 'Birinchi qadam';
-    const advice = streak >= 7
-      ? 'Hozirgi ritmni saqlang; maqsadni birdan oshirish shart emas.'
-      : streak > 0
-        ? 'Keyingi safar ham aynan shu kichik qadamni takrorlang.'
-        : gap !== null
-          ? 'Bugun eng yengil variantini tanlab, odatga qayting.'
-          : 'Bajarish oson bo‘lgan aniq birinchi qadamni belgilang.';
-    return { habit, streak, gap, status, advice };
-  }).sort((a,b) => b.streak-a.streak || (a.gap ?? 999)- (b.gap ?? 999));
-  root.innerHTML = rows.map((item, index) => {
-    const accent = normalizeHabitColor(item.habit.color);
-    const width = Math.min(100, item.streak / 14 * 100);
-    const last = item.gap === null ? 'Hali belgilanmagan' : item.gap === 0 ? 'Bugun bajarilgan' : `${item.gap} kun oldin bajarilgan`;
-    return `<article class="streak-resilience-row" style="--streak-accent:${accent}">
-      <span class="streak-resilience-icon">${habitIcon(item.habit)}</span>
-      <div class="streak-resilience-main"><div class="streak-resilience-head"><strong>${escapeHTML(item.habit.title)}</strong><b>${item.streak} kun</b></div>
-      <div class="review-track"><i style="width:${width}%;background:${accent}"></i></div>
-      <div class="streak-resilience-meta"><span>${item.status}</span><small>${last}</small></div><p>${item.advice}</p></div>
-    </article>`;
-  }).join('');
-  if (note) note.textContent = `${rows.length} ta faol odat ko‘rsatildi. Seriya bugun bajarilmagan bo‘lsa, kechagi seriya ham hisobga olinadi; bu ko‘rsatkich odatni davom ettirishga yordam berish uchun. `;
-}
-
-function exportAnalyticsCSV() {
-  const habits = activeHabits();
-  if (!habits.length) {
-    notify('Hisobot yaratish uchun avval kamida bitta faol odat qo‘shing.');
-    return;
-  }
-  const rows = [['Sana', 'Odat', 'Kategoriya', 'Bajarildi']];
-  for (let offset = 29; offset >= 0; offset--) {
-    const date = shiftDate(today(), -offset);
-    for (const habit of habits) {
-      rows.push([date, habit.title || '', CATEGORIES[habit.category] || 'Boshqa', isChecked(habit.id, date) ? 'Ha' : 'Yo‘q']);
-    }
-  }
-  const csv = '\uFEFF' + rows.map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `vertex-analytics-${today()}.csv`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  notify('30 kunlik CSV hisoboti yuklab olindi.');
-}
-
-
-function printAnalyticsReport() {
-  const habits = activeHabits();
-  if (!habits.length) {
-    notify('Hisobot yaratish uchun avval kamida bitta faol odat qo‘shing.');
-    return;
-  }
-  const days = 30;
-  const dateAt = offset => shiftDate(today(), -offset);
-  const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const dayRows = [];
-  let totalDone = 0;
-  let activeDays = 0;
-  let previousDone = 0;
-  let previousActiveDays = 0;
-  const habitRows = habits.map(habit => {
-    let done = 0;
-    let previous = 0;
-    let bestRun = 0;
-    let run = 0;
-    for (let offset = days - 1; offset >= 0; offset--) {
-      if (isChecked(habit.id, dateAt(offset))) { done++; run++; bestRun = Math.max(bestRun, run); }
-      else run = 0;
-    }
-    for (let offset = 30; offset < 60; offset++) if (isChecked(habit.id, dateAt(offset))) previous++;
-    totalDone += done;
-    previousDone += previous;
-    const rate = Math.round(done / days * 100);
-    return { title: habit.title || 'Nomsiz odat', category: CATEGORIES[habit.category] || 'Boshqa', done, previous, rate, delta: rate - Math.round(previous / days * 100), bestRun };
-  });
-  for (let offset = days - 1; offset >= 0; offset--) {
-    const date = dateAt(offset);
-    const count = habits.filter(habit => isChecked(habit.id, date)).length;
-    if (count) activeDays++;
-    dayRows.push({ date, count, rate: Math.round(count / habits.length * 100) });
-  }
-  for (let offset = 30; offset < 60; offset++) {
-    if (habits.some(habit => isChecked(habit.id, dateAt(offset)))) previousActiveDays++;
-  }
-  const possible = habits.length * days;
-  const rate = possible ? Math.round(totalDone / possible * 100) : 0;
-  const previousRate = possible ? Math.round(previousDone / possible * 100) : 0;
-  const delta = rate - previousRate;
-  const categoryMap = new Map();
-  habitRows.forEach(item => {
-    const current = categoryMap.get(item.category) || { category: item.category, done: 0, possible: 0, habits: 0 };
-    current.done += item.done; current.possible += days; current.habits++;
-    categoryMap.set(item.category, current);
-  });
-  const categoryRows = [...categoryMap.values()].map(item => ({ ...item, rate: Math.round(item.done / item.possible * 100) })).sort((a,b) => b.rate-a.rate);
-  const weekdayNames = ['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
-  const weekdayMap = weekdayNames.map(name => ({ name, done: 0, days: 0 }));
-  dayRows.forEach(item => {
-    const day = new Date(item.date + 'T12:00:00').getDay();
-    weekdayMap[day].done += item.count; weekdayMap[day].days++;
-  });
-  const weekdayRows = weekdayMap.filter(item => item.days).map(item => ({ ...item, average: (item.done / item.days).toFixed(1) })).sort((a,b) => Number(b.average)-Number(a.average));
-  const strongest = [...habitRows].sort((a,b) => b.rate-a.rate || b.done-a.done)[0];
-  const needsAttention = [...habitRows].sort((a,b) => a.rate-b.rate || a.done-b.done)[0];
-  const habitTable = habitRows.slice().sort((a,b) => b.rate-a.rate).map(item => `<tr><td>${safe(item.title)}</td><td>${safe(item.category)}</td><td>${item.done}/30</td><td>${item.rate}%</td><td>${item.delta > 0 ? '+' : ''}${item.delta} foiz punkt</td><td>${item.bestRun} kun</td></tr>`).join('');
-  const categoryTable = categoryRows.map(item => `<tr><td>${safe(item.category)}</td><td>${item.habits}</td><td>${item.done}/${item.possible}</td><td>${item.rate}%</td></tr>`).join('');
-  const dailyTable = dayRows.slice().reverse().map(item => `<tr><td>${safe(item.date)}</td><td>${weekdayNames[new Date(item.date + 'T12:00:00').getDay()]}</td><td>${item.count}/${habits.length}</td><td>${item.rate}%</td></tr>`).join('');
-  const weekdayTable = weekdayRows.map(item => `<tr><td>${item.name}</td><td>${item.days}</td><td>${item.average}</td></tr>`).join('');
-  const popup = window.open('', '_blank');
-  if (!popup) {
-    notify('Hisobot oynasi ochilmadi. Brauzerda popup oynalariga ruxsat bering.');
-    return;
-  }
-  popup.document.open();
-  popup.document.write(`<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertex — batafsil 30 kunlik hisobot</title><style>
-    *{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#17211b;margin:0;padding:30px;line-height:1.45}header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:3px solid #d4f34a;padding-bottom:18px}h1{font-size:25px;margin:0 0 5px}.muted,.note{color:#657168;font-size:11px}.brand{font-weight:800;letter-spacing:3px;color:#33452d}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.card{border:1px solid #dce3dc;border-radius:10px;padding:13px}.card span{display:block;color:#657168;font-size:10px;text-transform:uppercase}.card strong{font-size:23px;display:block;margin-top:4px}h2{font-size:17px;margin:24px 0 9px;border-bottom:1px solid #e2e8e2;padding-bottom:6px}h3{font-size:13px;margin:15px 0 6px}.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.insight{background:#f5f7f2;border-left:4px solid #a9c83a;padding:11px;border-radius:7px;font-size:12px}.insight strong{display:block;margin-bottom:3px}table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0 14px}th,td{text-align:left;padding:7px;border-bottom:1px solid #e2e8e2}th{background:#f2f5ef;font-size:10px;text-transform:uppercase}.actions{margin:0 0 20px;display:flex;gap:10px}button{border:0;border-radius:7px;padding:10px 16px;background:#d4f34a;font-weight:700;cursor:pointer}.secondary{background:#e9eee7}.note{margin-top:22px}.page-break{break-before:page}@media(max-width:650px){body{padding:16px}.summary{grid-template-columns:repeat(2,1fr)}.insights{grid-template-columns:1fr}header{display:block}table{font-size:10px}th,td{padding:5px}}@media print{body{padding:0}.actions{display:none}header{break-inside:avoid}.card,.insight{break-inside:avoid}table{break-inside:auto}tr{break-inside:avoid}h2{break-after:avoid}}
-    </style></head><body><div class="actions"><button onclick="window.print()">PDF sifatida saqlash / Chop etish</button><button class="secondary" onclick="window.close()">Yopish</button></div><header><div><div class="brand">VERTEX · PERSONAL GROWTH SYSTEM</div><h1>Batafsil rivojlanish hisoboti</h1><div class="muted">Davr: ${safe(dateAt(29))} — ${safe(today())} · Hisobot sanasi: ${safe(today())}</div></div><div class="muted">Shaxsiy odatlar tahlili</div></header>
-    <section class="summary"><div class="card"><span>Umumiy bajarilish</span><strong>${rate}%</strong></div><div class="card"><span>Jami bajarilishlar</span><strong>${totalDone}</strong></div><div class="card"><span>Faol kunlar</span><strong>${activeDays}/30</strong></div><div class="card"><span>Faol odatlar</span><strong>${habits.length}</strong></div></section>
-    <h2>Qisqa xulosa</h2><div class="insights"><div class="insight"><strong>Oldingi 30 kun bilan taqqoslash</strong>${delta > 0 ? '+' : ''}${delta} foiz punkt · Oldingi natija ${previousRate}% edi.</div><div class="insight"><strong>Eng yaxshi natija</strong>${safe(strongest.title)} — ${strongest.rate}% bajarilish.</div><div class="insight"><strong>E’tibor talab qiladigan odat</strong>${safe(needsAttention.title)} — ${needsAttention.rate}% bajarilish. Kichikroq maqsaddan boshlash foydali bo‘lishi mumkin.</div><div class="insight"><strong>Faol kunlar taqqoslanishi</strong>${activeDays} kun · oldingi davrda ${previousActiveDays} kun.</div></div>
-    <h2>Odatlar kesimida batafsil natijalar</h2><table><thead><tr><th>Odat</th><th>Kategoriya</th><th>Bajarilish</th><th>Foiz</th><th>30 kunlik o‘zgarish</th><th>Eng uzun seriya</th></tr></thead><tbody>${habitTable}</tbody></table>
-    <h2>Kategoriyalar bo‘yicha tahlil</h2><table><thead><tr><th>Kategoriya</th><th>Odatlar</th><th>Bajarilishlar</th><th>Natija</th></tr></thead><tbody>${categoryTable}</tbody></table>
-    <h2>Hafta kunlari bo‘yicha faollik</h2><table><thead><tr><th>Hafta kuni</th><th>Hisoblangan kunlar</th><th>Kuniga o‘rtacha bajarilish</th></tr></thead><tbody>${weekdayTable}</tbody></table>
-    <h2 class="page-break">Kunlik faollik jurnali</h2><table><thead><tr><th>Sana</th><th>Hafta kuni</th><th>Bajarilgan odatlar</th><th>Kunlik foiz</th></tr></thead><tbody>${dailyTable}</tbody></table>
-    <p class="note">Hisobot Vertex ilovasidagi faol odatlar va mavjud belgilaringiz asosida qurilmangizda yaratildi. Umumiy foiz har bir faol odat uchun 30 kunlik imkoniyatga nisbatan hisoblanadi. “Eng uzun seriya” faqat ushbu 30 kun ichida kuzatilgan ketma-ket kunlarni bildiradi. Hisobot maslahat vositasi bo‘lib, natijalar ilovada mavjud ma’lumotlar bilan cheklangan; bu tibbiy yoki professional baholash emas.</p></body></html>`);
-  popup.document.close();
-  notify('Batafsil hisobot tayyor. Uni PDF sifatida saqlashingiz mumkin.');
-}
-
 function renderAnalytics() {
-  renderYearActivityCalendar();
   const week = rateForDays(7);
   const month = rateForDays(30);
   $('#analyticsWeekRate').textContent = week + '%';
@@ -2108,15 +1911,6 @@ function renderAnalytics() {
     $('#nextStepText').textContent = 'Birinchi odatingizni bugun bajaring va jadvalda belgilang.';
   }
 
-  renderHabitIntelligence();
-  renderEightWeekTrend();
-  renderMonthlyActivityMap();
-  renderMonthlyReview();
-  renderHabitPeriodComparison();
-  renderCategoryPeriodComparison();
-  renderWeeklyFocusPlan();
-  renderStreakResilience();
-
   $('#categoryBreakdown').innerHTML = Object.entries(CATEGORIES)
     .filter(([key]) => key !== 'discipline' || state.habits.some(habit => habit.category === key))
     .map(([key, label]) => {
@@ -2140,70 +1934,6 @@ function renderAnalytics() {
     }).join('');
 }
 
-function renderEightWeekTrend() {
-  const chart = document.getElementById('vertexTrendChart');
-  const summary = document.getElementById('vertexTrendSummary');
-  if (!chart || !summary) return;
-  const habits = activeHabits();
-  if (!habits.length) {
-    chart.innerHTML = '<p class="habit-stat-empty">Trendni ko‘rish uchun avval odat qo‘shing.</p>';
-    summary.textContent = 'Odatlar qo‘shilgach, haftalik o‘zgarishlar shu yerda ko‘rinadi.';
-    return;
-  }
-  const weeks = [];
-  for (let w = 7; w >= 0; w--) {
-    let done = 0;
-    for (let d = 0; d < 7; d++) {
-      const offset = w * 7 + d;
-      const date = shiftDate(today(), -offset);
-      done += habits.filter(h => isChecked(h.id, date)).length;
-    }
-    const possible = habits.length * 7;
-    weeks.push({ label: w === 0 ? 'Joriy' : `${w} hf`, rate: Math.round(done / possible * 100), done });
-  }
-  chart.innerHTML = weeks.map((item, index) => `
-    <div class="vertex-trend-col" title="${item.done}/${habits.length * 7} bajarilish">
-      <strong>${item.rate}%</strong>
-      <div class="vertex-trend-track"><i style="height:${item.rate}%"></i></div>
-      <span>${item.label}</span>
-    </div>`).join('');
-  const current = weeks[7].rate;
-  const previous = weeks[6].rate;
-  const delta = current - previous;
-  const direction = delta > 0 ? `Oldingi haftaga nisbatan ${delta} foiz punktga o‘sish bor.` : delta < 0 ? `Oldingi haftaga nisbatan ${Math.abs(delta)} foiz punktga pasaygan; kichik va bajarish oson maqsadlarni tanlang.` : 'Natija oldingi haftaga nisbatan bir xil.';
-  summary.textContent = `Joriy hafta: ${current}%. ${direction}`;
-}
-
-function isValidTimeZone(zone) {
-  try { new Intl.DateTimeFormat('en-US', { timeZone: zone }).format(new Date()); return true; }
-  catch (_) { return false; }
-}
-
-function timezoneOffsetLabel(zone, date = new Date()) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' }).formatToParts(date);
-    const raw = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT';
-    return raw.replace('GMT', 'GMT/UTC');
-  } catch (_) { return 'GMT/UTC'; }
-}
-
-function renderRegionalTime() {
-  const select = document.getElementById('vertexTimeZone');
-  const clock = document.getElementById('vertexRegionalClock');
-  const offset = document.getElementById('vertexGmtOffset');
-  if (!select || !clock || !offset) return;
-  const zone = isValidTimeZone(state.settings.timeZone) ? state.settings.timeZone : (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
-  if (!select.options.length) {
-    const zones = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [zone, 'UTC', 'Asia/Tashkent', 'Europe/London', 'America/New_York', 'Asia/Tokyo'];
-    const unique = [...new Set([zone, 'UTC', 'Asia/Tashkent', ...zones])].sort();
-    select.innerHTML = unique.map(z => `<option value="${z.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${z.replace(/_/g,' ')}</option>`).join('');
-  }
-  select.value = zone;
-  const now = new Date();
-  clock.textContent = new Intl.DateTimeFormat('uz-UZ', { timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
-  offset.textContent = `${timezoneOffsetLabel(zone, now)} · ${new Intl.DateTimeFormat('uz-UZ', { timeZone: zone, dateStyle: 'full' }).format(now)}`;
-}
-
 /* ==============================
    SOZLAMALAR
 ============================== */
@@ -2213,7 +1943,6 @@ function renderSettings() {
   $('#focusMinutes').value = state.settings.focusMinutes;
   $('#shortMinutes').value = state.settings.shortMinutes;
   $('#longMinutes').value = state.settings.longMinutes;
-  renderRegionalTime();
 
   const backup = getBackupInfo();
   const status = $('#backupStatus');
@@ -2248,175 +1977,6 @@ function renderAll() {
 /* ==============================
    YUTUQLAR VA BADGE TIZIMI
 ============================== */
-function renderMonthlyActivityMap() {
-  const grid = $('#monthlyActivityGrid');
-  const summary = $('#monthlyActivitySummary');
-  const note = $('#monthlyActivityNote');
-  if (!grid) return;
-  const habits = activeHabits();
-  if (!habits.length) {
-    grid.innerHTML = '<p class="habit-stat-empty">Faollik xaritasini ko‘rish uchun avval odat qo‘shing.</p>';
-    if (summary) summary.textContent = '0 / 30 faol kun';
-    if (note) note.textContent = 'Odat qo‘shilgach, so‘nggi 30 kunlik belgilaringiz shu yerda aks etadi.';
-    return;
-  }
-  let activeDays = 0;
-  let totalDone = 0;
-  const cells = [];
-  for (let offset = 29; offset >= 0; offset--) {
-    const date = shiftDate(today(), -offset);
-    const done = habits.filter(habit => isChecked(habit.id, date)).length;
-    const rate = done / habits.length;
-    const level = done === 0 ? 0 : rate < 0.25 ? 1 : rate < 0.5 ? 2 : rate < 0.75 ? 3 : 4;
-    if (done > 0) activeDays++;
-    totalDone += done;
-    const dayLabel = date.slice(8, 10) + '.' + date.slice(5, 7);
-    const todayMark = date === today();
-    const title = `${dayLabel}: ${done}/${habits.length} ta odat${todayMark ? ' · bugun' : ''}`;
-    cells.push(`<div class="monthly-activity-cell activity-level-${level}${todayMark ? ' is-today' : ''}" role="listitem" tabindex="0" title="${title}" aria-label="${title}"><span>${date.slice(8,10)}</span><small>${done}</small></div>`);
-  }
-  grid.innerHTML = cells.join('');
-  if (summary) summary.textContent = `${activeDays} / 30 faol kun`;
-  if (note) note.textContent = `${totalDone} ta bajarilish · ${habits.length} ta faol odat asosida. Katakdagi yuqori raqam sana, pastdagi raqam bajarilgan odatlar soni.`;
-}
-
-function renderMonthlyReview() {
-  const habits = activeHabits();
-  const summarize = (offset, days) => {
-    let done = 0;
-    let activeDays = 0;
-    for (let i = offset; i < offset + days; i++) {
-      const date = shiftDate(today(), -i);
-      const count = habits.filter(habit => isChecked(habit.id, date)).length;
-      done += count;
-      if (count > 0) activeDays++;
-    }
-    const possible = habits.length * days;
-    return { done, activeDays, rate: possible ? Math.round(done / possible * 100) : 0 };
-  };
-  const current = summarize(0, 30);
-  const previous = summarize(30, 30);
-  const delta = current.rate - previous.rate;
-  const setText = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
-  const setWidth = (id, value) => { const node = document.getElementById(id); if (node) node.style.width = `${value}%`; };
-  setText('monthlyReviewCurrent', `${current.rate}%`);
-  setText('monthlyReviewPrevious', `${previous.rate}%`);
-  setWidth('monthlyReviewCurrentBar', current.rate);
-  setWidth('monthlyReviewPreviousBar', previous.rate);
-  setText('monthlyReviewCurrentMeta', `${current.done} ta bajarilish · ${current.activeDays} faol kun`);
-  setText('monthlyReviewPreviousMeta', `${previous.done} ta bajarilish · ${previous.activeDays} faol kun`);
-  setText('monthlyReviewDelta', `${delta > 0 ? '+' : ''}${delta} foiz punkt`);
-  setText('monthlyReviewTrend', !habits.length ? 'Odatlar kerak' : delta > 0 ? 'O‘sish ↗' : delta < 0 ? 'Pasayish ↘' : 'Bir xil →');
-  setText('monthlyReviewMessage', !habits.length
-    ? 'Taqqoslash uchun avval faol odat qo‘shing.'
-    : delta > 0 ? 'So‘nggi davrda bajarish ulushi oshgan. Shu ritmni saqlang.'
-    : delta < 0 ? 'Natija oldingi davrga nisbatan pasaygan. Bitta odatni kichikroq qadamga ajrating.'
-    : 'Ikki davr natijasi bir xil. Izchillikni davom ettiring.');
-  setText('monthlyReviewFootnote', habits.length
-    ? `Har bir davr ${habits.length} ta faol odat asosida hisoblandi. Foiz punkt — ikki davr foizlari orasidagi farq.`
-    : 'Ma’lumotlar paydo bo‘lgach, ikki 30 kunlik davr avtomatik taqqoslanadi.');
-}
-
-
-function renderHabitPeriodComparison() {
-  const host = document.getElementById('habitPeriodList');
-  const note = document.getElementById('habitPeriodNote');
-  if (!host) return;
-  const habits = activeHabits();
-  if (!habits.length) {
-    host.innerHTML = '<p class="habit-stat-empty">Taqqoslash uchun avval faol odat qo‘shing.</p>';
-    if (note) note.textContent = 'Odatlar qo‘shilgach, har biri alohida tahlil qilinadi.';
-    return;
-  }
-  const rows = habits.map(habit => {
-    let currentDone = 0;
-    let previousDone = 0;
-    for (let i = 0; i < 30; i++) {
-      if (isChecked(habit.id, shiftDate(today(), -i))) currentDone++;
-      if (isChecked(habit.id, shiftDate(today(), -(i + 30)))) previousDone++;
-    }
-    const currentRate = Math.round(currentDone / 30 * 100);
-    const previousRate = Math.round(previousDone / 30 * 100);
-    return { habit, currentDone, previousDone, currentRate, previousRate, delta: currentRate - previousRate };
-  }).sort((a, b) => b.delta - a.delta || b.currentRate - a.currentRate || a.habit.title.localeCompare(b.habit.title));
-  host.innerHTML = rows.map(row => {
-    const color = normalizeHabitColor(row.habit.color ?? row.habit.habitColor);
-    const trendClass = row.delta > 0 ? 'is-up' : row.delta < 0 ? 'is-down' : 'is-flat';
-    const trendLabel = row.delta > 0 ? `+${row.delta} foiz punkt · o‘sish` : row.delta < 0 ? `${row.delta} foiz punkt · pasayish` : '0 foiz punkt · o‘zgarmagan';
-    return `<article class="habit-period-row" style="${habitAccent(row.habit)}"><span class="habit-period-icon" style="background:${color}22;color:${color}">${habitIcon(row.habit)}</span><div class="habit-period-main"><div class="habit-period-heading"><strong>${escapeHTML(row.habit.title)}</strong><span class="habit-period-delta ${trendClass}">${trendLabel}</span></div><div class="habit-period-bars"><div><small>So‘nggi 30 kun · ${row.currentDone}/30</small><span class="review-track"><i style="width:${row.currentRate}%;background:${color}"></i></span></div><div><small>Oldingi 30 kun · ${row.previousDone}/30</small><span class="review-track"><i style="width:${row.previousRate}%;background:${color};opacity:.48"></i></span></div></div></div></article>`;
-  }).join('');
-  const improved = rows.filter(row => row.delta > 0).length;
-  const declined = rows.filter(row => row.delta < 0).length;
-  if (note) note.textContent = `${rows.length} ta odat taqqoslandi · ${improved} tasi o‘sdi · ${declined} tasida pasayish kuzatildi. Har bir foiz 30 kunlik davrda bajarilgan kunlar ulushidir.`;
-}
-
-function renderCategoryPeriodComparison() {
-  const host = document.getElementById('categoryPeriodList');
-  const note = document.getElementById('categoryPeriodNote');
-  if (!host) return;
-  const habits = activeHabits();
-  const rows = Object.entries(CATEGORIES).map(([key, label]) => {
-    const group = habits.filter(habit => habit.category === key);
-    if (!group.length) return null;
-    let currentDone = 0;
-    let previousDone = 0;
-    for (const habit of group) {
-      for (let i = 0; i < 30; i++) {
-        if (isChecked(habit.id, shiftDate(today(), -i))) currentDone++;
-        if (isChecked(habit.id, shiftDate(today(), -(i + 30)))) previousDone++;
-      }
-    }
-    const possible = group.length * 30;
-    const currentRate = Math.round(currentDone / possible * 100);
-    const previousRate = Math.round(previousDone / possible * 100);
-    return { key, label, count: group.length, currentDone, previousDone, currentRate, previousRate, delta: currentRate - previousRate };
-  }).filter(Boolean);
-  if (!rows.length) {
-    host.innerHTML = '<p class="habit-stat-empty">Taqqoslash uchun faol odatlar mavjud emas. Odat qo‘shib, unga kategoriya belgilang.</p>';
-    if (note) note.textContent = 'Har bir kategoriyada kamida bitta faol odat bo‘lsa, natijalar shu yerda ko‘rinadi.';
-    return;
-  }
-  rows.sort((a, b) => b.delta - a.delta || b.currentRate - a.currentRate);
-  host.innerHTML = rows.map(row => {
-    const trendClass = row.delta > 0 ? 'is-up' : row.delta < 0 ? 'is-down' : 'is-flat';
-    const trend = row.delta > 0 ? `+${row.delta} foiz punkt` : `${row.delta} foiz punkt`;
-    const icon = CATEGORY_ICONS[row.key] || '◎';
-    return `<article class="category-period-row"><div class="category-period-top"><span class="category-period-name"><span class="category-period-icon">${icon}</span><strong>${escapeHTML(row.label)}</strong><small>${row.count} ta odat</small></span><span class="habit-period-delta ${trendClass}">${trend}</span></div><div class="category-period-bars"><div><small>So‘nggi 30 kun · ${row.currentDone} bajarilish</small><span class="review-track"><i style="width:${row.currentRate}%"></i></span></div><div><small>Oldingi 30 kun · ${row.previousDone} bajarilish</small><span class="review-track"><i style="width:${row.previousRate}%;opacity:.45"></i></span></div></div></article>`;
-  }).join('');
-  const best = [...rows].sort((a, b) => b.currentRate - a.currentRate)[0];
-  const improved = rows.filter(row => row.delta > 0).length;
-  if (note) note.textContent = `${rows.length} ta kategoriya tahlil qilindi · ${improved} tasida o‘sish bor. Hozirgi eng yuqori natija: ${best.label} (${best.currentRate}%). Foizlar kategoriya ichidagi faol odatlar bajarilish ulushini bildiradi.`;
-}
-
-function renderHabitIntelligence() {
-  const host = $('#habitIntelligence');
-  if (!host) return;
-  const habits = activeHabits();
-  if (!habits.length) {
-    host.innerHTML = '<article class="intelligence-item"><span class="intelligence-icon">＋</span><div><strong>Birinchi odatingizni qo‘shing</strong><p>Kamida bir hafta belgi qo‘yilgach, bu yerda shaxsiy naqshlar ko‘rinadi.</p></div></article>';
-    return;
-  }
-  const rate = (habit, days, offset = 0) => {
-    let done = 0;
-    for (let i = offset; i < offset + days; i++) if (isChecked(habit.id, shiftDate(today(), -i))) done++;
-    return Math.round(done / days * 100);
-  };
-  const ranked = habits.map(h => ({habit:h, rate:rate(h,30), recent:rate(h,7), previous:rate(h,7,7), streak:streakForHabit(h.id)}));
-  const strongest = [...ranked].sort((a,b)=>b.rate-a.rate || b.streak-a.streak)[0];
-  const weakest = [...ranked].sort((a,b)=>a.rate-b.rate)[0];
-  const improving = ranked.filter(x=>x.recent>x.previous).length;
-  const declining = ranked.filter(x=>x.recent<x.previous).length;
-  const totalPossible = habits.length * 30;
-  const totalDone = habits.reduce((sum,h)=>{ let n=0; for(let i=0;i<30;i++) if(isChecked(h.id,shiftDate(today(),-i))) n++; return sum+n; },0);
-  const overall = Math.round(totalDone / Math.max(1,totalPossible) * 100);
-  const cards = [];
-  cards.push(`<article class="intelligence-item"><span class="intelligence-icon">↗</span><div><strong>Umumiy barqarorlik: ${overall}%</strong><p>Faol odatlaringizning oxirgi 30 kundagi o‘rtacha bajarilish darajasi.</p></div></article>`);
-  if (strongest && strongest.rate > 0) cards.push(`<article class="intelligence-item"><span class="intelligence-icon">🏆</span><div><strong>Kuchli odat: ${escapeHTML(strongest.habit.title)} · ${strongest.rate}%</strong><p>${strongest.streak} kunlik joriy seriya. Shu odatni qaysi vaqtda bajarishingizni kuzatib, foydali sharoitni takrorlang.</p></div></article>`);
-  if (weakest) cards.push(`<article class="intelligence-item"><span class="intelligence-icon">🎯</span><div><strong>E’tibor talab qiladi: ${escapeHTML(weakest.habit.title)} · ${weakest.rate}%</strong><p>Keyingi 7 kun uchun maqsadni kichikroq qadamga ajrating va bajarishni qulay vaqtga bog‘lang.</p></div></article>`);
-  cards.push(`<article class="intelligence-item"><span class="intelligence-icon">◷</span><div><strong>So‘nggi haftadagi yo‘nalish</strong><p>${improving} ta odat oldingi haftaga nisbatan yaxshilangan${declining ? `, ${declining} tasi pasaygan` : ''}. ${declining ? 'Pasaygan odatlarni vaqtincha soddalashtirish foydali bo‘lishi mumkin.' : 'Hozircha pasayish kuzatilmayapti; shu ritmni saqlang.'}</p></div></article>`);
-  host.innerHTML = cards.join('');
-}
-
 function longestOverallStreak() {
   const active = activeHabits();
   if (!active.length) return 0;
@@ -2465,6 +2025,11 @@ function renderAchievements() {
     { icon: '👑', name: 'Tajriba yig‘uvchi', desc: '500 XP to‘plang.', value: xp, goal: 500, unit: 'XP' }
   ];
   const unlocked = badges.filter(b => b.value >= b.goal).length;
+  try {
+    const previousUnlocked = Number(localStorage.getItem('vertex_unlocked_badges_v1'));
+    if (Number.isFinite(previousUnlocked) && unlocked > previousUnlocked) playMilestoneSound();
+    localStorage.setItem('vertex_unlocked_badges_v1', String(unlocked));
+  } catch (_) {}
   setText('achievementUnlocked', `${unlocked} / ${badges.length}`);
   const overall = $('#achievementOverall'); if (overall) overall.style.width = `${unlocked / badges.length * 100}%`;
   const grid = $('#achievementGrid');
@@ -2473,72 +2038,6 @@ function renderAchievements() {
     const percent = Math.min(100, Math.round(b.value / b.goal * 100));
     return `<article class="achievement-card ${done ? 'unlocked' : 'locked'}"><div class="achievement-card-top"><span class="achievement-icon">${b.icon}</span><span class="achievement-state">${done ? '✓ OCHILDI' : '🔒 QULFLANGAN'}</span></div><h3>${b.name}</h3><p>${b.desc}</p><div class="achievement-progress"><span style="width:${percent}%"></span></div><div class="achievement-progress-label"><span>${Math.min(b.value, b.goal)} / ${b.goal} ${b.unit}</span><b>${percent}%</b></div></article>`;
   }).join('');
-  // Weekly quests are calculated from existing logs; no new storage fields are needed.
-  const questStart = shiftDate(today(), -6);
-  const weekLogs = state.logs.filter(log => log.date >= questStart && log.date <= today());
-  const activeDays = new Set(weekLogs.map(log => log.date)).size;
-  const uniqueHabits = new Set(weekLogs.map(log => String(log.habitId))).size;
-  const daysWithMultiple = new Set(weekLogs.filter(log => weekLogs.filter(x => x.date === log.date).length >= 2).map(log => log.date)).size;
-  const weekHabitTarget = Math.min(4, Math.max(2, state.habits.filter(h => !h.archived).length));
-  const questPool = [
-    { icon: '🔥', title: 'Barqarorlik', detail: '5 xil kunda odat bajaring', value: activeDays, goal: 5, unit: 'kun' },
-    { icon: '🎯', title: 'Maqsad sari', detail: 'Hafta davomida 10 ta bajarilish', value: weekLogs.length, goal: 10, unit: 'marta' },
-    { icon: '🌿', title: 'Xilma-xillik', detail: '3 xil odat ustida ishlang', value: uniqueHabits, goal: 3, unit: 'odat' },
-    { icon: '⚡', title: 'Ikki karra harakat', detail: '2 xil kunda kamida 2 tadan odat bajaring', value: daysWithMultiple, goal: 2, unit: 'kun' },
-    { icon: '🧩', title: 'Odatlar jamoasi', detail: `${weekHabitTarget} xil odatni bajaring`, value: uniqueHabits, goal: weekHabitTarget, unit: 'odat' },
-    { icon: '🌤️', title: 'Qayta boshlash', detail: 'Hafta davomida 3 ta bajarilishni jamlang', value: weekLogs.length, goal: 3, unit: 'marta' }
-  ];
-  // Rotate three quests each week using a stable week index; no extra storage is needed.
-  const monday = new Date(`${questStart}T12:00:00`);
-  const weekIndex = Math.floor((monday - new Date('2024-01-01T12:00:00')) / (7 * 86400000));
-  const questOffset = ((weekIndex % questPool.length) + questPool.length) % questPool.length;
-  const quests = [0, 1, 2].map(i => questPool[(questOffset + i) % questPool.length]);
-  const questGrid = $('#weeklyChallenges');
-  if (questGrid) questGrid.innerHTML = quests.map(q => {
-    const done = q.value >= q.goal;
-    const pct = Math.min(100, Math.round(q.value / q.goal * 100));
-    return `<article class="challenge-card ${done ? 'completed' : ''}"><div class="challenge-top"><span>${q.icon}</span><b>${done ? '✓ BAJARILDI' : 'DAVOM ETMOQDA'}</b></div><h3>${q.title}</h3><p>${q.detail}</p><div class="challenge-track"><span style="width:${pct}%"></span></div><div class="challenge-meta"><span>${Math.min(q.value,q.goal)} / ${q.goal} ${q.unit}</span><strong>${pct}%</strong></div></article>`;
-  }).join('');
-  // A compact seven-day activity map, derived only from the existing habit log.
-  const weekMap = $('#weeklyQuestCalendar');
-  if (weekMap) {
-    const dayLabels = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
-    const todayDate = today();
-    const cells = Array.from({ length: 7 }, (_, i) => {
-      const date = shiftDate(todayDate, i - 6);
-      const count = weekLogs.filter(log => log.date === date).length;
-      const day = new Date(`${date}T12:00:00`).getDay();
-      const label = dayLabels[(day + 6) % 7];
-      const isToday = date === todayDate;
-      return `<div class="quest-day ${count ? 'has-activity' : ''} ${isToday ? 'is-today' : ''}" title="${date}: ${count} ta bajarilish"><span>${label}</span><b>${date.slice(8,10)}</b><small>${count ? `${count} ta` : '—'}</small></div>`;
-    });
-    const activeCount = cells.filter((_, i) => weekLogs.some(log => log.date === shiftDate(todayDate, i - 6))).length;
-    weekMap.innerHTML = `<div class="quest-map-heading"><strong>7 KUNLIK FAOLLIK</strong><span>${activeCount}/7 faol kun</span></div><div class="quest-day-grid">${cells.join('')}</div>`;
-  }
-  // Weekly review: a read-only summary derived from the same seven-day log window.
-  const recap = $('#weeklyRecap');
-  if (recap) {
-    const dayNames = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
-    const dailyCounts = Array.from({ length: 7 }, (_, i) => {
-      const date = shiftDate(today(), i - 6);
-      return { date, count: weekLogs.filter(log => log.date === date).length };
-    });
-    const activeDayCount = dailyCounts.filter(day => day.count > 0).length;
-    const bestDay = dailyCounts.reduce((best, day) => day.count > best.count ? day : best, { date: '', count: 0 });
-    const bestDayName = bestDay.count ? dayNames[parseDate(bestDay.date).getDay()] : 'Hali aniqlanmagan';
-    const habitCounts = new Map();
-    weekLogs.forEach(log => habitCounts.set(String(log.habitId), (habitCounts.get(String(log.habitId)) || 0) + 1));
-    const topHabitEntry = [...habitCounts.entries()].sort((a, b) => b[1] - a[1])[0];
-    const topHabit = topHabitEntry ? (state.habits.find(h => String(h.id) === topHabitEntry[0])?.name || 'Noma’lum odat') : 'Hali ma’lumot yo‘q';
-    const cards = [
-      { icon: '✓', label: 'Jami bajarilish', value: String(weekLogs.length), note: 'so‘nggi 7 kun' },
-      { icon: '🔥', label: 'Faol kunlar', value: `${activeDayCount}/7`, note: 'kamida bitta odat bajarilgan' },
-      { icon: '☀️', label: 'Eng faol kun', value: bestDayName, note: bestDay.count ? `${bestDay.count} ta bajarilish` : 'faollik qayd etilmagan' },
-      { icon: '🏅', label: 'Yetakchi odat', value: topHabit, note: topHabitEntry ? `${topHabitEntry[1]} marta bajarilgan` : 'hali bajarilish yo‘q' }
-    ];
-    recap.innerHTML = cards.map(card => `<article class="weekly-recap-card"><span class="weekly-recap-icon">${card.icon}</span><span class="weekly-recap-label">${card.label}</span><strong>${escapeHTML(card.value)}</strong><small>${card.note}</small></article>`).join('');
-  }
-
   const list = $('#habitXPList');
   if (list) {
     const rows = state.habits.map(h => ({ habit: h, count: state.logs.filter(log => log.habitId === h.id).length }))
@@ -2668,13 +2167,6 @@ function bindEvents() {
   });
 
   document.addEventListener('click', event => {
-    const yearDate = event.target.closest('[data-year-date]');
-    if (yearDate && validDate(yearDate.dataset.yearDate)) {
-      plannerDate = yearDate.dataset.yearDate;
-      $('#plannerDate').value = plannerDate;
-      renderPlanner();
-      return;
-    }
     const toggle = event.target.closest('[data-toggle-check]');
     if (toggle) {
       toggleCheck(toggle.dataset.toggleCheck, toggle.dataset.date);
@@ -2791,21 +2283,6 @@ function bindEvents() {
     notify('Profil saqlandi.');
   });
 
-  $('#vertexTimeZone')?.addEventListener('change', event => {
-    const zone = event.target.value;
-    if (!isValidTimeZone(zone)) return;
-    state.settings.timeZone = zone;
-    saveState();
-    renderRegionalTime();
-    notify('Hududiy vaqt sozlamasi saqlandi.');
-  });
-  $('#useDeviceTimeZone')?.addEventListener('click', () => {
-    state.settings.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-    saveState();
-    renderSettings();
-    notify('Qurilma vaqt zonasi tanlandi.');
-  });
-
   $('#timerSettingsForm').addEventListener('submit', event => {
     event.preventDefault();
     state.settings.focusMinutes = clampInt($('#focusMinutes').value, 1, 120, 25);
@@ -2821,8 +2298,6 @@ function bindEvents() {
   });
 
   $('#exportBtn').addEventListener('click', exportData);
-  document.getElementById('exportAnalyticsCsv')?.addEventListener('click', exportAnalyticsCSV);
-  document.getElementById('printAnalyticsReport')?.addEventListener('click', printAnalyticsReport);
   $('#importFile').addEventListener('change', event => {
     importData(event.target.files[0]);
     event.target.value = '';
@@ -2891,23 +2366,27 @@ const VertexFocusAudio = (() => {
   const names = {rain:'Yomg‘ir',roofrain:'Tomdagi yomg‘ir',birds:'Qushlar',forest:'O‘rmon',whale:'Kitlar',ocean:'Okean to‘lqini',stream:'Jilg‘a',waterfall:'Sharshara',wind:'Shamol',leaves:'Barglar shitiri',fire:'Gulxan',crickets:'Tungi hasharotlar',thunder:'Momaqaldiroq',brown:'Brown noise',pink:'Pink noise',white:'White noise',cafe:'Kafe shovqini',library:'Kutubxona',fan:'Ventilyator',binaural:'Binaural 10 Hz','hz40':'40 Hz'};
   let ctx = null, master = null, limiter = null, layers = new Map(), masterVolume = 0.32, presets = {};
   let collapsed = false;
-  let pendingRestore = [];
-  let restoreBound = false;
-  const layerVolumes = {}; 
   const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
-  function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');masterVolume=clamp(Number(d.master ?? 32),0,70)/100;presets=d.presets||{};Object.assign(layerVolumes,d.layerVolumes||{});pendingRestore=Array.isArray(d.activeLayers)?d.activeLayers.filter(id=>names[id]):[];}catch(_){}}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify({master:Math.round(masterVolume*100),presets,activeLayers:[...layers.keys()],layerVolumes}));}catch(_){}}
-  function restoreSavedLayers(){if(!pendingRestore.length)return;const wanted=[...pendingRestore];pendingRestore=[];try{ensure();if(ctx.state==='suspended')ctx.resume();wanted.forEach(id=>{if(!layers.has(id))startLayer(id,clamp(Number(layerVolumes[id]??22),0,70)/100);});const note=document.getElementById('vertexAudioRestoreStatus');if(note)note.textContent='Oldingi ovoz qatlamlari qayta yoqildi.';}catch(error){console.warn('Vertex audio restore:',error);pendingRestore=wanted;}}
-  function bindRestoreGesture(){if(restoreBound)return;restoreBound=true;const resume=()=>{if(!pendingRestore.length)return;restoreSavedLayers();if(!pendingRestore.length){document.removeEventListener('pointerdown',resume,true);document.removeEventListener('keydown',resume,true);}};document.addEventListener('pointerdown',resume,true);document.addEventListener('keydown',resume,true);}
+  function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');masterVolume=clamp(Number(d.master ?? 32),0,70)/100;presets=d.presets||{};}catch(_){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({master:Math.round(masterVolume*100),presets}));}catch(_){}}
   function ensure(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Web Audio qo‘llab-quvvatlanmaydi');ctx=new AC();master=ctx.createGain();master.gain.value=masterVolume;limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=8;limiter.ratio.value=12;limiter.attack.value=.004;limiter.release.value=.18;master.connect(limiter);limiter.connect(ctx.destination);}
   function noiseSource(type){const size=ctx.sampleRate*3,buffer=ctx.createBuffer(1,size,ctx.sampleRate),data=buffer.getChannelData(0);let last=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0;for(let i=0;i<size;i++){const white=Math.random()*2-1;if(type==='brown'||type==='wind'||type==='ocean'||type==='thunder'){last=(last+.018*white)/1.018;data[i]=last*3.2;}else if(type==='pink'||type==='rain'||type==='roofrain'||type==='stream'||type==='fire'||type==='leaves'){b0=.99886*b0+white*.0555179;b1=.99332*b1+white*.0750759;b2=.969*b2+white*.153852;b3=.8665*b3+white*.3104856;b4=.55*b4+white*.5329522;b5=-.7616*b5-white*.016898;data[i]=(b0+b1+b2+b3+b4+b5+white*.5362)*.11;}else{data[i]=white*.5;}}const src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;return src;}
   function addOsc(freq,type='sine',detune=0){const o=ctx.createOscillator();o.type=type;o.frequency.value=freq;o.detune.value=detune;return o;}
   function startLayer(id,volume=.22){ensure();if(ctx.state==='suspended')ctx.resume();if(layers.has(id))return;
     const gain=ctx.createGain();gain.gain.value=0;gain.connect(master);const nodes=[];
     // Original natural-style stereo loops generated for Vertex. Remaining layers keep their synth engines.
-    const audioAssets={rain:'rain_soft_roof.wav',roofrain:'rain_soft_roof.wav',birds:'quiet_forest_birds.wav',forest:'quiet_forest_birds.wav',wind:'wind_in_trees.wav',ocean:'ocean_waves.wav',stream:'flowing_stream.wav',waterfall:'flowing_stream.wav',fire:'fireplace_crackle.wav',brown:'brown_noise.wav',pink:'pink_noise.wav'};
+    // Real field recordings (CC0/public-domain sources). These stream from their source hosts.
+    const audioAssets={
+      rain:'https://sfxjar.com/audio/0124.mp3',
+      ocean:'https://sfxjar.com/audio/1046.mp3',
+      waterfall:'https://sfxjar.com/audio/0219.mp3',
+      stream:'https://sfxjar.com/audio/0213.mp3',
+      roofrain:'https://sfxjar.com/audio/1293.mp3',
+      thunder:'https://sfxjar.com/audio/0740.mp3',
+      whale:'https://www.nps.gov/glba/learn/nature/upload/HWsong_60sec_10_12_2005_16_23_48.mp3'
+    };
     if(audioAssets[id]){
-      const audio=new Audio(`./assets/audio/${audioAssets[id]}`);audio.loop=true;audio.preload='auto';audio.crossOrigin='anonymous';
+      const audio=new Audio();audio.crossOrigin='anonymous';audio.src=audioAssets[id].startsWith('http')?audioAssets[id]:`./assets/audio/${audioAssets[id]}`;audio.loop=true;audio.preload='auto';
       const source=ctx.createMediaElementSource(audio);source.connect(gain);nodes.push(source,audio);
       audio.play().catch(err=>console.warn('Vertex audio playback:',err));
     } else {
@@ -2932,145 +2411,19 @@ const VertexFocusAudio = (() => {
     else if(id==='binaural'){const left=addOsc(200),right=addOsc(210);const merger=ctx.createChannelMerger(2),gl=ctx.createGain(),gr=ctx.createGain();gl.gain.value=.5;gr.gain.value=.5;left.connect(gl);right.connect(gr);gl.connect(merger,0,0);gr.connect(merger,0,1);merger.connect(gain);left.start();right.start();nodes.push(left,right,gl,gr,merger);}
     else if(id==='hz40'){const osc=addOsc(40);osc.connect(gain);osc.start();nodes.push(osc);}
     }
-    gain.gain.setTargetAtTime(volume,ctx.currentTime,.45);layers.set(id,{gain,nodes,volume});layerVolumes[id]=Math.round(volume*100);save();render();
+    gain.gain.setTargetAtTime(volume,ctx.currentTime,.45);layers.set(id,{gain,nodes,volume});render();
   }
-  function stopLayer(id){
-    const layer=layers.get(id);
-    if(!layer)return;
-    // Remove this exact layer immediately. The delayed cleanup must still run even
-    // if the same sound is started again before the fade-out finishes.
-    layers.delete(id);
-    save();
-    try{layer.gain.gain.cancelScheduledValues(ctx.currentTime);layer.gain.gain.setTargetAtTime(0,ctx.currentTime,.12);}catch(_){}
-    setTimeout(()=>{
-      layer.nodes.forEach(node=>{
-        try{
-          if(typeof HTMLAudioElement!=='undefined' && node instanceof HTMLAudioElement){
-            node.pause();
-            node.currentTime=0;
-            node.removeAttribute('src');
-            node.load();
-          }else{
-            if(typeof node.stop==='function')node.stop();
-            if(typeof node.disconnect==='function')node.disconnect();
-          }
-        }catch(_){}
-      });
-      try{layer.gain.disconnect();}catch(_){}
-    },500);
-    render();
-  }
-  function setVolume(id,v){const l=layers.get(id);if(!l)return;l.volume=clamp(Number(v),0,70)/100;layerVolumes[id]=Math.round(l.volume*100);l.gain.gain.setTargetAtTime(l.volume,ctx.currentTime,.08);save();}
+  function stopLayer(id){const layer=layers.get(id);if(!layer)return;layer.gain.gain.setTargetAtTime(0,ctx.currentTime,.12);setTimeout(()=>{if(!layers.has(id))return;layer.nodes.forEach(n=>{try{if(n instanceof HTMLAudioElement){n.pause();n.currentTime=0;}else{n.stop?.();n.disconnect?.();}}catch(_){}});layer.gain.disconnect();},500);layers.delete(id);render();}
+  function setVolume(id,v){const l=layers.get(id);if(!l)return;l.volume=clamp(Number(v),0,70)/100;l.gain.gain.setTargetAtTime(l.volume,ctx.currentTime,.08);}
   function render(){document.querySelectorAll('.sound-layer').forEach(b=>{const on=layers.has(b.dataset.sound);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});const list=document.getElementById('soundActiveList');if(list){if(!layers.size)list.innerHTML='<span>Ovoz tanlanmagan</span>';else list.innerHTML=[...layers.entries()].map(([id,l])=>`<label class="sound-active-row"><span>${names[id]}</span><input type="range" min="0" max="70" value="${Math.round(l.volume*100)}" data-layer-volume="${id}" aria-label="${names[id]} ovozi"><b>${Math.round(l.volume*100)}%</b></label>`).join('');}const m=document.getElementById('soundMaster');if(m)m.value=Math.round(masterVolume*100);const out=document.getElementById('soundMasterValue');if(out)out.textContent=`${Math.round(masterVolume*100)}%`;const sel=document.getElementById('soundPresetSelect');if(sel){const keep=sel.value;sel.innerHTML='<option value="">Preset tanlang</option>'+Object.keys(presets).map(k=>`<option value="${k.replace(/"/g,'&quot;')}">${k}</option>`).join('');sel.value=keep;}}
   function setMaster(v){masterVolume=clamp(Number(v),0,70)/100;if(master)master.gain.setTargetAtTime(masterVolume,ctx.currentTime,.08);save();render();}
   function stopAll(){[...layers.keys()].forEach(stopLayer);}
   function applyPreset(name){const ids=presets[name];if(!Array.isArray(ids))return;stopAll();ids.forEach(id=>{if(names[id])startLayer(id,.22);});}
-  const MUSIC_DB = 'vertex_local_music_v1';
-  const MUSIC_STORE = 'tracks';
-  const MUSIC_STATE_KEY = 'vertex_local_music_resume_v1';
-  let pendingMusicRestore = null;
-  let lastMusicStateWrite = 0;
-  let localTracks = [];
-  let currentTrackId = null;
-  let localMusicAudio = null;
-  let localMusicUrl = null;
-  let localMusicSource = null;
-  let localMusicGain = null;
-  let musicSeeking = false;
-  function openMusicDB(){
-    return new Promise((resolve,reject)=>{
-      if(!('indexedDB' in window)){reject(new Error('IndexedDB mavjud emas'));return;}
-      const req=indexedDB.open(MUSIC_DB,1);
-      req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(MUSIC_STORE))db.createObjectStore(MUSIC_STORE,{keyPath:'id'});};
-      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-    });
-  }
-  async function musicDB(action, value){
-    const db=await openMusicDB();
-    return new Promise((resolve,reject)=>{
-      const tx=db.transaction(MUSIC_STORE, action==='getAll'?'readonly':'readwrite');
-      const store=tx.objectStore(MUSIC_STORE);
-      const req=action==='getAll'?store.getAll():action==='put'?store.put(value):store.delete(value);
-      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-      tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();reject(tx.error);};
-    });
-  }
-  function safeTrackName(name){return String(name||'Audio').replace(/[<>]/g,'').slice(0,90);}
-  function readMusicState(){try{return JSON.parse(localStorage.getItem(MUSIC_STATE_KEY)||'null');}catch(_){return null;}}
-  function saveMusicState(overrides={}){
-    const a=localMusicAudio;
-    const base={trackId:currentTrackId,time:a&&Number.isFinite(a.currentTime)?a.currentTime:0,wasPlaying:!!(a&&!a.paused),updatedAt:Date.now()};
-    const previous=readMusicState()||{};
-    const next={...previous,...base,...overrides};
-    if(next.trackId){try{localStorage.setItem(MUSIC_STATE_KEY,JSON.stringify(next));}catch(_){}}
-  }
-  function clearMusicState(){pendingMusicRestore=null;try{localStorage.removeItem(MUSIC_STATE_KEY);}catch(_){}}
-  async function refreshLocalTracks(){
-    const list=document.getElementById('vertexLocalAudioList');if(!list)return;
-    try{localTracks=await musicDB('getAll');}catch(err){list.innerHTML='<span>Qurilmada audio saqlash qo‘llab-quvvatlanmaydi.</span>';return;}
-    const status=document.getElementById('vertexPlayerStatus');
-    if(!localTracks.length){list.innerHTML='<span>Hozircha tanlangan qo‘shiqlar yo‘q.</span>';if(status)status.textContent='Kutubxonani ochib, qo‘shiqlarni tanlang';return;}
-    if(!currentTrackId&&!pendingMusicRestore){const saved=readMusicState();if(saved?.trackId&&saved.wasPlaying&&localTracks.some(t=>t.id===saved.trackId)){pendingMusicRestore=saved;const title=document.getElementById('vertexNowPlaying');if(title)title.textContent=safeTrackName(localTracks.find(t=>t.id===saved.trackId).name);if(status)status.textContent=`Oldingi qo‘shiq saqlangan (${formatMusicTime(saved.time||0)}). Davom ettirish uchun ▶ tugmasini bosing.`;}}
-    list.innerHTML=localTracks.map((t,i)=>`<div class="sound-device-track ${currentTrackId===t.id?'is-playing':''}"><span title="${escapeHTML(safeTrackName(t.name))}">${i+1}. ${escapeHTML(safeTrackName(t.name))}</span><button type="button" data-local-play="${t.id}" aria-label="Ijro etish">${currentTrackId===t.id&&localMusicAudio&&!localMusicAudio.paused?'⏸':'▶'}</button><button type="button" data-local-delete="${t.id}" aria-label="O‘chirish">×</button></div>`).join('');
-    const current=localTracks.find(t=>t.id===currentTrackId);
-    const title=document.getElementById('vertexNowPlaying');if(title&&current)title.textContent=safeTrackName(current.name);
-    const play=document.getElementById('vertexMusicPlay');if(play)play.textContent=localMusicAudio&&!localMusicAudio.paused?'Ⅱ':'▶';
-  }
-  async function addLocalFiles(files){
-    for(const file of [...files]){
-      if(!file.type.startsWith('audio/') && !/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(file.name))continue;
-      await musicDB('put',{id:(crypto.randomUUID?.()||`${Date.now()}_${Math.random()}`),name:safeTrackName(file.name),type:file.type||'audio/mpeg',blob:file,addedAt:Date.now()});
-    }
-    await refreshLocalTracks();
-  }
-  function stopLocalMusic(clearSaved=false){
-    if(localMusicAudio){try{localMusicAudio.pause();localMusicAudio.currentTime=0;}catch(_){}}
-    if(localMusicUrl){try{URL.revokeObjectURL(localMusicUrl);}catch(_){}}
-    if(localMusicSource){try{localMusicSource.disconnect();}catch(_){}}
-    if(localMusicGain){try{localMusicGain.disconnect();}catch(_){}}
-    localMusicAudio=null;localMusicUrl=null;localMusicSource=null;localMusicGain=null;currentTrackId=null;
-    if(clearSaved)clearMusicState();
-  }
-  async function playLocalTrack(id, options={}){
-    const track=localTracks.find(t=>t.id===id);if(!track)return;
-    if(currentTrackId===id&&!options.force){stopLocalMusic(true);refreshLocalTracks();return;}
-    stopLocalMusic(false);ensure();if(ctx.state==='suspended')await ctx.resume();
-    const url=URL.createObjectURL(track.blob);
-    const audio=new Audio(url);audio.preload='auto';
-    const source=ctx.createMediaElementSource(audio),gain=ctx.createGain();gain.gain.value=.8;
-    source.connect(gain);gain.connect(master);
-    localMusicAudio=audio;localMusicUrl=url;localMusicSource=source;localMusicGain=gain;currentTrackId=id;
-    audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(options.startTime)&&options.startTime>0){try{audio.currentTime=Math.min(options.startTime,Math.max(0,(audio.duration||options.startTime)-1));}catch(_){}}updatePlayerProgress();saveMusicState({trackId:id,time:audio.currentTime||0,wasPlaying:false});});
-    audio.addEventListener('timeupdate',()=>{updatePlayerProgress();const now=Date.now();if(now-lastMusicStateWrite>2500){lastMusicStateWrite=now;saveMusicState();}});
-    audio.addEventListener('play',()=>saveMusicState({trackId:id,wasPlaying:true}));
-    audio.addEventListener('pause',()=>saveMusicState({trackId:id,time:audio.currentTime||0,wasPlaying:false}));
-    audio.addEventListener('ended',()=>{const idx=localTracks.findIndex(t=>t.id===id);if(idx>=0&&idx<localTracks.length-1)playLocalTrack(localTracks[idx+1].id);else{stopLocalMusic();updatePlayerProgress();refreshLocalTracks();}},{once:true});
-    const title=document.getElementById('vertexNowPlaying');if(title)title.textContent=safeTrackName(track.name);
-    const status=document.getElementById('vertexPlayerStatus');if(status)status.textContent='Hozir ijro etilmoqda';
-    if(Number.isFinite(options.startTime)&&options.startTime>0){audio.addEventListener('loadedmetadata',()=>{try{audio.currentTime=Math.min(options.startTime,Math.max(0,(audio.duration||options.startTime)-1));}catch(_){}},{once:true});}
-    try{await audio.play();pendingMusicRestore=null;if(status)status.textContent='Hozir ijro etilmoqda';}catch(err){pendingMusicRestore={trackId:id,time:Number(options.startTime)||0,wasPlaying:true};if(status)status.textContent='Oldingi qo‘shiq tayyor. Davom ettirish uchun ▶ tugmasini bosing.';}
-    saveMusicState({trackId:id,time:audio.currentTime||Number(options.startTime)||0,wasPlaying:!audio.paused});refreshLocalTracks();updatePlayerProgress();
-  }
-  function formatMusicTime(value){if(!Number.isFinite(value)||value<0)return '0:00';const m=Math.floor(value/60),sec=Math.floor(value%60);return `${m}:${String(sec).padStart(2,'0')}`;}
-  function updatePlayerProgress(){const a=localMusicAudio;const seek=document.getElementById('vertexMusicSeek');const cur=document.getElementById('vertexCurrentTime');const dur=document.getElementById('vertexDuration');if(cur)cur.textContent=formatMusicTime(a?.currentTime||0);if(dur)dur.textContent=formatMusicTime(a?.duration||0);if(seek&&!musicSeeking){seek.value=a&&Number.isFinite(a.duration)&&a.duration>0?Math.round(a.currentTime/a.duration*1000):0;}const play=document.getElementById('vertexMusicPlay');if(play)play.textContent=a&&!a.paused?'Ⅱ':'▶';}
-  function playNextTrack(direction){if(!localTracks.length)return;let i=localTracks.findIndex(t=>t.id===currentTrackId);i=i<0?(direction>0?0:localTracks.length-1):(i+direction+localTracks.length)%localTracks.length;playLocalTrack(localTracks[i].id);}
-  function init(){load();bindRestoreGesture();const restoreNote=document.getElementById('vertexAudioRestoreStatus');if(restoreNote&&pendingRestore.length)restoreNote.textContent='Sahifa yangilandi. Brauzer audio ruxsati uchun ekranga bir marta teging — oldingi ovozlar tiklanadi.';const masterInput=document.getElementById('soundMaster');if(masterInput){masterInput.max='70';masterInput.value=Math.round(masterVolume*100);masterInput.addEventListener('input',e=>setMaster(e.target.value));}document.getElementById('soundMasterValue')?.replaceChildren(document.createTextNode(`${Math.round(masterVolume*100)}%`));
-    document.getElementById('vertexGrantMusicAccess')?.addEventListener('click',()=>document.getElementById('vertexLocalAudioFiles')?.click());
-    document.getElementById('vertexLocalAudioFiles')?.addEventListener('change',async e=>{try{await addLocalFiles(e.target.files);const status=document.getElementById('vertexPlayerStatus');if(status)status.textContent=`${e.target.files.length} ta audio fayl kutubxonaga qo‘shildi`;if(!currentTrackId&&localTracks.length)playLocalTrack(localTracks[0].id);}catch(err){console.error('Local audio import:',err);alert('Qo‘shiqlarni qurilmada saqlashda xatolik yuz berdi.');}e.target.value='';});
-    document.getElementById('vertexMusicPlay')?.addEventListener('click',async()=>{if(!localMusicAudio){if(pendingMusicRestore&&localTracks.some(t=>t.id===pendingMusicRestore.trackId)){const saved=pendingMusicRestore;await playLocalTrack(saved.trackId,{force:true,startTime:saved.time||0});return;}if(localTracks.length)await playLocalTrack(localTracks[0].id);else document.getElementById('vertexLocalAudioFiles')?.click();return;}if(localMusicAudio.paused){try{await localMusicAudio.play();}catch(e){console.warn(e);}}else localMusicAudio.pause();updatePlayerProgress();refreshLocalTracks();});
-    document.getElementById('vertexMusicPrev')?.addEventListener('click',()=>playNextTrack(-1));
-    document.getElementById('vertexMusicNext')?.addEventListener('click',()=>playNextTrack(1));
-    document.getElementById('vertexMusicSeek')?.addEventListener('input',e=>{musicSeeking=true;if(localMusicAudio&&Number.isFinite(localMusicAudio.duration)){localMusicAudio.currentTime=Number(e.target.value)/1000*localMusicAudio.duration;updatePlayerProgress();}});
-    document.getElementById('vertexMusicSeek')?.addEventListener('change',()=>{musicSeeking=false;updatePlayerProgress();});
-    document.getElementById('vertexMusicVolume')?.addEventListener('input',e=>{const v=Number(e.target.value)/100;if(localMusicGain)localMusicGain.gain.setTargetAtTime(v,ctx.currentTime,.04);});
-    document.addEventListener('click',e=>{const play=e.target.closest('[data-local-play]');if(play){playLocalTrack(play.dataset.localPlay);return;}const del=e.target.closest('[data-local-delete]');if(del){if(currentTrackId===del.dataset.localDelete)stopLocalMusic(true);if(pendingMusicRestore?.trackId===del.dataset.localDelete)clearMusicState();musicDB('delete',del.dataset.localDelete).then(refreshLocalTracks).catch(console.error);return;}const b=e.target.closest('.sound-layer');if(b){const id=b.dataset.sound;try{layers.has(id)?stopLayer(id):startLayer(id);}catch(err){console.warn(err);alert('Ushbu brauzer audio funksiyasini qo‘llab-quvvatlamaydi.');}return;}if(e.target.closest('#stopAllSounds')){stopAll();return;}if(e.target.closest('#soundCollapse')){collapsed=!collapsed;document.getElementById('vertexSoundDock')?.classList.toggle('collapsed',collapsed);e.target.textContent=collapsed?'+':'−';return;}if(e.target.closest('#saveSoundPreset')){if(!layers.size){alert('Avval kamida bitta ovozni yoqing.');return;}const name=prompt('Preset nomi:');if(name&&name.trim()){presets[name.trim().slice(0,24)]=[...layers.keys()];save();render();}return;}});
+  function init(){load();const masterInput=document.getElementById('soundMaster');if(masterInput){masterInput.max='70';masterInput.value=Math.round(masterVolume*100);masterInput.addEventListener('input',e=>setMaster(e.target.value));}document.getElementById('soundMasterValue')?.replaceChildren(document.createTextNode(`${Math.round(masterVolume*100)}%`));
+    document.addEventListener('click',e=>{const b=e.target.closest('.sound-layer');if(b){const id=b.dataset.sound;try{layers.has(id)?stopLayer(id):startLayer(id);}catch(err){console.warn(err);alert('Ushbu brauzer audio funksiyasini qo‘llab-quvvatlamaydi.');}return;}if(e.target.closest('#stopAllSounds')){stopAll();return;}if(e.target.closest('#soundCollapse')){collapsed=!collapsed;document.getElementById('vertexSoundDock')?.classList.toggle('collapsed',collapsed);e.target.textContent=collapsed?'+':'−';return;}if(e.target.closest('#saveSoundPreset')){if(!layers.size){alert('Avval kamida bitta ovozni yoqing.');return;}const name=prompt('Preset nomi:');if(name&&name.trim()){presets[name.trim().slice(0,24)]=[...layers.keys()];save();render();}return;}});
     document.addEventListener('change',e=>{if(e.target.id==='soundPresetSelect'&&e.target.value)applyPreset(e.target.value);});
-    refreshLocalTracks().then(async()=>{const saved=readMusicState();if(saved?.trackId&&saved.wasPlaying&&localTracks.some(t=>t.id===saved.trackId)){pendingMusicRestore=saved;const t=localTracks.find(x=>x.id===saved.trackId);const title=document.getElementById('vertexNowPlaying');const status=document.getElementById('vertexPlayerStatus');if(title)title.textContent=safeTrackName(t.name);if(status)status.textContent=`Oldingi qo‘shiq tiklanmoqda (${formatMusicTime(saved.time||0)})…`;try{await playLocalTrack(saved.trackId,{force:true,startTime:saved.time||0});}catch(err){console.warn('Automatic music restore was blocked:',err);pendingMusicRestore=saved;if(status)status.textContent='Oldingi qo‘shiq saqlandi. Davom ettirish uchun ▶ tugmasini bosing.';}}});
-    window.addEventListener('pagehide',()=>{if(currentTrackId)saveMusicState();});
-    // Browsers may block audio autoplay after a reload. Try once, then reliably resume on the first user gesture.
-    if(pendingRestore.length){try{restoreSavedLayers();}catch(_){}if(pendingRestore.length)bindRestoreGesture();}
     document.addEventListener('input',e=>{const el=e.target.closest('[data-layer-volume]');if(el){setVolume(el.dataset.layerVolume,el.value);const row=el.closest('.sound-active-row');if(row)row.querySelector('b').textContent=`${el.value}%`;}});render();}
-  return {init,stopAll:()=>{stopAll();stopLocalMusic();}};
+  return {init,stopAll};
 })();
 
 function init() {
@@ -3078,54 +2431,8 @@ function init() {
   state = loadState();
   restoreTimer();
   plannerDate = today();
-
-  // Start independent controls before the main UI render/event binding.
-  // This prevents an unrelated render/bind error from disabling audio or timezone.
-  try {
-    VertexFocusAudio.init();
-  } catch (error) {
-    console.error('Vertex audio initialization error:', error);
-  }
-  try {
-    renderRegionalTime();
-    // A dedicated one-second clock tick, independent of page rendering/navigation.
-    if (window.__vertexRegionalClockTimer) clearInterval(window.__vertexRegionalClockTimer);
-    window.__vertexRegionalClockTimer = setInterval(() => {
-      try { renderRegionalTime(); } catch (error) { console.warn('Regional clock:', error); }
-    }, 1000);
-    if (!window.__vertexRegionalClockEventsBound) {
-      window.__vertexRegionalClockEventsBound = true;
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) renderRegionalTime(); });
-      window.addEventListener('focus', renderRegionalTime);
-      window.addEventListener('pageshow', renderRegionalTime);
-    }
-    const timeZoneSelect = document.getElementById('vertexTimeZone');
-    if (timeZoneSelect && !timeZoneSelect.dataset.vertexBound) {
-      timeZoneSelect.dataset.vertexBound = '1';
-      timeZoneSelect.addEventListener('change', event => {
-        const zone = event.target.value;
-        if (!isValidTimeZone(zone)) return;
-        state.settings.timeZone = zone;
-        saveState();
-        renderRegionalTime();
-        notify('Hududiy vaqt sozlamasi saqlandi.');
-      });
-    }
-    const deviceZoneButton = document.getElementById('useDeviceTimeZone');
-    if (deviceZoneButton && !deviceZoneButton.dataset.vertexBound) {
-      deviceZoneButton.dataset.vertexBound = '1';
-      deviceZoneButton.addEventListener('click', () => {
-        state.settings.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-        saveState();
-        renderRegionalTime();
-        notify('Qurilma vaqt zonasi tanlandi.');
-      });
-    }
-  } catch (error) {
-    console.error('Vertex regional time initialization error:', error);
-  }
-
   bindEvents();
+  bindEntryReminderEvents();
   updatePushPermissionStatus();
   document.getElementById('enablePushBtn')?.addEventListener('click', enableVertexPush);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('SW registration:', error));
@@ -3174,44 +2481,17 @@ function init() {
     });
   }
   renderAll();
+  requestAnimationFrame(() => {
+    window.setTimeout(() => {
+      document.body.classList.remove('vertex-loading');
+      document.getElementById('vertexLoadingScreen')?.remove();
+    }, 220);
+  });
+  VertexFocusAudio.init();
   // Saqlangan faol sessiyani mavjud tugash vaqtini o‘zgartirmasdan davom ettiramiz.
   if (timerRunning) runTimerInterval();
 }
 
-// Vertex accordion controls: sections start closed; users can toggle or use the explicit close button.
-if (!document.documentElement.dataset.vertexAccordionBound) {
-  document.documentElement.dataset.vertexAccordionBound = '1';
-  document.addEventListener('click', event => {
-    const closeButton = event.target.closest('[data-close-vertex-panel]');
-    if (closeButton) {
-      const details = closeButton.closest('details.vertex-collapsible');
-      if (details) {
-        details.open = false;
-        const hint = details.querySelector('.vertex-collapse-hint');
-        if (hint) hint.textContent = 'Ochish';
-      }
-    }
-  });
-  document.addEventListener('toggle', event => {
-    const details = event.target;
-    if (!details.matches?.('details.vertex-collapsible')) return;
-    const hint = details.querySelector('.vertex-collapse-hint');
-    if (hint) hint.textContent = details.open ? 'Yopish' : 'Ochish';
-  }, true);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  try {
-    init();
-  } catch (error) {
-    console.error('Vertex ishga tushishida xatolik:', error);
-    const caption = document.querySelector('.vertex-loading-caption');
-    if (caption) caption.textContent = 'YUKLASHDA XATOLIK — SAHIFANI YANGILANG';
-  } finally {
-    // Skeleton ekran hech qachon doimiy qolib ketmasin.
-    document.body.classList.remove('vertex-loading');
-    document.getElementById('vertexLoadingScreen')?.remove();
-  }
-});
+document.addEventListener('DOMContentLoaded', init);
 
 })();

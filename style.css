@@ -974,3 +974,59 @@ html[data-vertex-theme="light"][data-light-text="rose"] .nav-item.active{
   100%{box-shadow:0 0 10px 3px rgba(212,243,74,.42);background:rgba(212,243,74,.16)}
 }
 @media(prefers-reduced-motion:reduce){.month-day-bar.selected{animation:none}}
+
+/* V17 — Android/mobile vertical-scroll performance pass */
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:auto;
+}
+body{
+  min-height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-x:none;
+  touch-action:pan-y pinch-zoom;
+}
+.app-shell,.main-content{
+  min-width:0;
+}
+@media(max-width:850px){
+  /* Keep the decorative artwork out of the compositor's fixed-scroll path. */
+  body::before{
+    position:absolute;
+    inset:0 0 auto;
+    height:100vh;
+    background-attachment:scroll !important;
+    background-size:auto 82vh !important;
+  }
+  .sidebar{
+    -webkit-backdrop-filter:blur(10px) saturate(115%);
+    backdrop-filter:blur(10px) saturate(115%);
+  }
+  .topbar{
+    -webkit-backdrop-filter:blur(7px);
+    backdrop-filter:blur(7px);
+  }
+  .stat-card,.panel,.task-panel,.smart-card,.prediction-card,
+  .personal-coach-card,.coach-plan-card,.achievement-card,
+  .long-term-select,.quote-banner{
+    -webkit-backdrop-filter:blur(8px) saturate(115%);
+    backdrop-filter:blur(8px) saturate(115%);
+  }
+  .page{animation:none !important}
+  .main-content{overscroll-behavior-y:auto}
+}
+@media(max-width:560px){
+  html,body{
+    scroll-behavior:auto !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .main-content{
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  /* Avoid expensive hover shadows being retained on touch devices. */
+  .stat-card:hover,.panel:hover,.achievement-card:hover{
+    transform:none !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.2) !important;
+  }
+}

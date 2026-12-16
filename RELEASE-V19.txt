@@ -1,0 +1,12 @@
+VERTEX — PREMIUM MINIMAL UPDATE V19
+
+New in this build
+- New Music page with a vinyl-disc inspired local audio player.
+- Add multiple audio files from the device; playlist selection, play/pause, previous/next, seek and volume controls.
+- Local audio files are not uploaded to a server. Browser object URLs are temporary, so reselect files after refreshing the page.
+- Focus, short-break and long-break timers now support hours, minutes and seconds and display HH:MM:SS.
+- Existing V18 minute-based timer preferences are migrated to the new hour/minute/second settings format.
+
+Notes
+- This package was syntax-checked and structurally inspected. It has not been device-tested on the user's Android phone.
+- The pre-existing general scrolling/performance issue is not claimed as fixed in this release.

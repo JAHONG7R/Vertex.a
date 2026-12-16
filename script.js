@@ -101,9 +101,9 @@ const DEFAULT_STATE = () => ({
   logs: [],
   tasks: [],
   settings: {
-    focusMinutes: 25,
-    shortMinutes: 5,
-    longMinutes: 15
+    focusHours: 0, focusMinutes: 25, focusSeconds: 0,
+    shortHours: 0, shortMinutes: 5, shortSeconds: 0,
+    longHours: 0, longMinutes: 15, longSeconds: 0
   },
   pomodoro: {
     mode: 'focus',
@@ -246,20 +246,24 @@ function normalizeState(raw) {
     ? raw.settings
     : {};
 
-  next.settings = {
-    focusMinutes: clampInt(
-      settings.focusMinutes ?? settings.focus ?? raw.focusMinutes,
-      1, 120, 25
-    ),
-    shortMinutes: clampInt(
-      settings.shortMinutes ?? settings.shortBreakMinutes ?? 5,
-      1, 30, 5
-    ),
-    longMinutes: clampInt(
-      settings.longMinutes ?? settings.longBreakMinutes ?? 15,
-      1, 60, 15
-    )
+  const legacyDuration = (hoursKey, minutesValue, secondsValue, fallback) => {
+    const totalMinutes = clampInt(minutesValue, 1, 1439, fallback);
+    const hours = settings[hoursKey] === undefined ? Math.floor(totalMinutes / 60) : clampInt(settings[hoursKey], 0, 23, 0);
+    const minutes = settings[hoursKey] === undefined ? totalMinutes % 60 : clampInt(minutesValue, 0, 59, fallback);
+    const seconds = clampInt(secondsValue ?? 0, 0, 59, 0);
+    return { hours, minutes, seconds: (hours * 3600 + minutes * 60 + seconds) < 1 ? 1 : seconds };
   };
+  const focusDuration = legacyDuration('focusHours', settings.focusMinutes ?? settings.focus ?? raw.focusMinutes ?? 25, settings.focusSeconds, 25);
+  const shortDuration = legacyDuration('shortHours', settings.shortMinutes ?? settings.shortBreakMinutes ?? 5, settings.shortSeconds, 5);
+  const longDuration = legacyDuration('longHours', settings.longMinutes ?? settings.longBreakMinutes ?? 15, settings.longSeconds, 15);
+  next.settings = {
+    focusHours: focusDuration.hours, focusMinutes: focusDuration.minutes, focusSeconds: focusDuration.seconds,
+    shortHours: shortDuration.hours, shortMinutes: shortDuration.minutes, shortSeconds: shortDuration.seconds,
+    longHours: longDuration.hours, longMinutes: longDuration.minutes, longSeconds: longDuration.seconds
+  };
+  if ((next.settings.focusHours * 3600 + next.settings.focusMinutes * 60 + next.settings.focusSeconds) < 1) next.settings.focusMinutes = 1;
+  if ((next.settings.shortHours * 3600 + next.settings.shortMinutes * 60 + next.settings.shortSeconds) < 1) next.settings.shortMinutes = 1;
+  if ((next.settings.longHours * 3600 + next.settings.longMinutes * 60 + next.settings.longSeconds) < 1) next.settings.longMinutes = 1;
 
   const rawMode = raw.pomodoro?.mode;
   next.pomodoro = {
@@ -689,6 +693,7 @@ function goTo(page) {
     habits: 'ODATLAR',
     planner: 'REJALASHTIRUVCHI',
     pomodoro: 'FOKUS TAYMERI',
+    music: 'MUSIQA',
     analytics: 'TAHLIL',
     achievements: 'YUTUQLAR',
     settings: 'SOZLAMALAR'
@@ -697,6 +702,7 @@ function goTo(page) {
   $('#sidebar').classList.remove('open');
   if (page === 'planner') renderPlanner();
   if (page === 'pomodoro') renderTimer();
+  if (page === 'music') renderMusicPlaylist();
   if (page === 'analytics') renderAnalytics();
   if (page === 'achievements') renderAchievements();
   if (page === 'settings') renderSettings();
@@ -1421,16 +1427,16 @@ function restoreTimer() {
 ============================== */
 
 function formatTime(seconds) {
-  const m = Math.floor(Math.max(0, seconds) / 60);
-  const s = Math.max(0, seconds) % 60;
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const safe = Math.max(0, Math.floor(Number(seconds) || 0));
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const sec = safe % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
 }
 
 function modeDuration(mode) {
-  const minutes = mode === 'short'
-    ? state.settings.shortMinutes
-    : mode === 'long' ? state.settings.longMinutes : state.settings.focusMinutes;
-  return minutes * 60;
+  const prefix = mode === 'short' ? 'short' : mode === 'long' ? 'long' : 'focus';
+  return ((Number(state.settings[`${prefix}Hours`]) || 0) * 3600) + ((Number(state.settings[`${prefix}Minutes`]) || 0) * 60) + (Number(state.settings[`${prefix}Seconds`]) || 0);
 }
 
 function setTimerMode(mode) {
@@ -1940,9 +1946,15 @@ function renderAnalytics() {
 
 function renderSettings() {
   $('#userNameInput').value = state.userName;
+  $('#focusHours').value = state.settings.focusHours || 0;
   $('#focusMinutes').value = state.settings.focusMinutes;
+  $('#focusSeconds').value = state.settings.focusSeconds || 0;
+  $('#shortHours').value = state.settings.shortHours || 0;
   $('#shortMinutes').value = state.settings.shortMinutes;
+  $('#shortSeconds').value = state.settings.shortSeconds || 0;
+  $('#longHours').value = state.settings.longHours || 0;
   $('#longMinutes').value = state.settings.longMinutes;
+  $('#longSeconds').value = state.settings.longSeconds || 0;
 
   const backup = getBackupInfo();
   const status = $('#backupStatus');
@@ -2112,7 +2124,7 @@ function resetAll() {
   }
   pauseTimer();
   state = DEFAULT_STATE();
-  timerSeconds = state.settings.focusMinutes * 60;
+  timerSeconds = modeDuration('focus');
   persistTimer();
   saveState();
   renderAll();
@@ -2121,10 +2133,87 @@ function resetAll() {
 }
 
 /* ==============================
+   VERTEX MUSIC PLAYER
+============================== */
+const musicState = { tracks: [], index: -1 };
+function musicClock(seconds) {
+  if (!Number.isFinite(seconds)) return '00:00';
+  const n = Math.max(0, Math.floor(seconds));
+  return `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+}
+function renderMusicPlaylist() {
+  const list = $('#musicTrackList');
+  if (!list) return;
+  $('#musicTrackCount').textContent = `${musicState.tracks.length} ta trek`;
+  $('#musicEmpty').classList.toggle('hidden', musicState.tracks.length > 0);
+  list.innerHTML = musicState.tracks.map((track, index) => `
+    <button class="music-track ${index === musicState.index ? 'active' : ''}" data-track-index="${index}" type="button">
+      <span class="music-track-number">${index === musicState.index ? '♫' : String(index + 1).padStart(2, '0')}</span>
+      <span class="music-track-copy"><strong>${escapeHTML(track.name)}</strong><small>${escapeHTML(track.type || 'Audio file')}</small></span>
+      <span class="music-track-length">${musicClock(track.duration)}</span>
+    </button>`).join('');
+}
+function loadMusicTrack(index, autoplay = false) {
+  if (!musicState.tracks.length) return;
+  musicState.index = (index + musicState.tracks.length) % musicState.tracks.length;
+  const track = musicState.tracks[musicState.index];
+  const audio = $('#vertexAudio');
+  audio.src = track.url;
+  $('#musicTrackTitle').textContent = track.name;
+  $('#musicTrackArtist').textContent = 'LOCAL LIBRARY';
+  $('#musicTrackHint').textContent = 'Qurilmangizdagi audio fayl';
+  $('#musicCurrentTime').textContent = '00:00';
+  $('#musicDuration').textContent = musicClock(track.duration);
+  $('#musicSeek').value = 0;
+  $('#vinylDisc').classList.remove('spinning');
+  renderMusicPlaylist();
+  if (autoplay) audio.play().then(() => updateMusicPlayState()).catch(() => notify('Audio ijrosi brauzer tomonidan bloklandi. Play tugmasini bosing.'));
+}
+function updateMusicPlayState() {
+  const playing = !$('#vertexAudio').paused;
+  $('#musicPlay').textContent = playing ? 'Ⅱ' : '▶';
+  $('#vinylDisc').classList.toggle('spinning', playing);
+}
+function initMusicPlayer() {
+  const audio = $('#vertexAudio');
+  if (!audio || audio.dataset.bound) return;
+  audio.dataset.bound = '1';
+  $('#musicFiles').addEventListener('change', event => {
+    const files = Array.from(event.target.files || []).filter(file => file.type.startsWith('audio/'));
+    if (!files.length) { notify('Mos audio fayl topilmadi.'); return; }
+    files.forEach(file => musicState.tracks.push({ name: file.name.replace(/\.[^.]+$/, ''), type: file.type || 'Audio', url: URL.createObjectURL(file), duration: 0 }));
+    renderMusicPlaylist();
+    if (musicState.index < 0) loadMusicTrack(0, false);
+    const start = musicState.tracks.length - files.length;
+    files.forEach((file, i) => {
+      const probe = new Audio(); probe.preload = 'metadata'; probe.src = musicState.tracks[start + i].url;
+      probe.addEventListener('loadedmetadata', () => { musicState.tracks[start + i].duration = probe.duration; renderMusicPlaylist(); if (start + i === musicState.index) $('#musicDuration').textContent = musicClock(probe.duration); }, { once: true });
+    });
+    event.target.value = '';
+  });
+  $('#musicTrackList').addEventListener('click', event => { const row = event.target.closest('[data-track-index]'); if (row) loadMusicTrack(Number(row.dataset.trackIndex), true); });
+  $('#musicPlay').addEventListener('click', () => {
+    if (musicState.index < 0) { if (musicState.tracks.length) loadMusicTrack(0, true); else notify('Avval audio fayl qo‘shing.'); return; }
+    if (audio.paused) audio.play().catch(() => notify('Audio ijrosini boshlash uchun yana bosing.')); else audio.pause();
+  });
+  $('#musicPrev').addEventListener('click', () => loadMusicTrack(musicState.index - 1, true));
+  $('#musicNext').addEventListener('click', () => loadMusicTrack(musicState.index + 1, true));
+  $('#musicSeek').addEventListener('input', event => { if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = Number(event.target.value) / 1000 * audio.duration; });
+  $('#musicVolume').addEventListener('input', event => { audio.volume = Number(event.target.value) / 100; $('#musicVolumeValue').textContent = `${event.target.value}%`; });
+  audio.volume = .7;
+  audio.addEventListener('timeupdate', () => { $('#musicCurrentTime').textContent = musicClock(audio.currentTime); if (audio.duration) $('#musicSeek').value = Math.round(audio.currentTime / audio.duration * 1000); });
+  audio.addEventListener('loadedmetadata', () => { $('#musicDuration').textContent = musicClock(audio.duration); });
+  audio.addEventListener('play', updateMusicPlayState); audio.addEventListener('pause', updateMusicPlayState);
+  audio.addEventListener('ended', () => { if (musicState.tracks.length > 1) loadMusicTrack(musicState.index + 1, true); else updateMusicPlayState(); });
+  $('#musicClear').addEventListener('click', () => { audio.pause(); musicState.tracks.forEach(track => URL.revokeObjectURL(track.url)); musicState.tracks = []; musicState.index = -1; audio.removeAttribute('src'); $('#musicTrackTitle').textContent = 'Trek tanlanmagan'; $('#musicTrackArtist').textContent = 'YOUR LIBRARY'; $('#musicTrackHint').textContent = 'MP3 yoki boshqa audio fayllarni qo‘shing.'; $('#musicCurrentTime').textContent = $('#musicDuration').textContent = '00:00'; $('#musicSeek').value = 0; updateMusicPlayState(); renderMusicPlaylist(); });
+}
+
+/* ==============================
    HODISALAR
 ============================== */
 
 function bindEvents() {
+  initMusicPlayer();
   $('.habit-icon-picker').addEventListener('click', event => {
     const button = event.target.closest('[data-habit-icon]');
     if (!button) return;
@@ -2285,9 +2374,22 @@ function bindEvents() {
 
   $('#timerSettingsForm').addEventListener('submit', event => {
     event.preventDefault();
-    state.settings.focusMinutes = clampInt($('#focusMinutes').value, 1, 120, 25);
-    state.settings.shortMinutes = clampInt($('#shortMinutes').value, 1, 30, 5);
-    state.settings.longMinutes = clampInt($('#longMinutes').value, 1, 60, 15);
+    const nextTimerSettings = {
+      focusHours: clampInt($('#focusHours').value, 0, 23, 0),
+      focusMinutes: clampInt($('#focusMinutes').value, 0, 59, 25),
+      focusSeconds: clampInt($('#focusSeconds').value, 0, 59, 0),
+      shortHours: clampInt($('#shortHours').value, 0, 23, 0),
+      shortMinutes: clampInt($('#shortMinutes').value, 0, 59, 5),
+      shortSeconds: clampInt($('#shortSeconds').value, 0, 59, 0),
+      longHours: clampInt($('#longHours').value, 0, 23, 0),
+      longMinutes: clampInt($('#longMinutes').value, 0, 59, 15),
+      longSeconds: clampInt($('#longSeconds').value, 0, 59, 0)
+    };
+    const duration = prefix => nextTimerSettings[`${prefix}Hours`] * 3600 + nextTimerSettings[`${prefix}Minutes`] * 60 + nextTimerSettings[`${prefix}Seconds`];
+    if (['focus', 'short', 'long'].some(mode => duration(mode) < 1)) {
+      notify('Har bir taymer kamida 1 soniya bo‘lishi kerak.'); return;
+    }
+    state.settings = { ...state.settings, ...nextTimerSettings };
     pauseTimer();
     timerSeconds = modeDuration(state.pomodoro.mode);
     persistTimer();

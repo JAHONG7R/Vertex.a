@@ -57,6 +57,7 @@
         <button class="nav-item" data-page="habits"><span class="nav-icon">◉</span> Odatlar</button>
         <button class="nav-item" data-page="planner"><span class="nav-icon">▦</span> Rejalashtiruvchi</button>
         <button class="nav-item" data-page="pomodoro"><span class="nav-icon">◷</span> Fokus taymeri</button>
+        <button class="nav-item" data-page="music"><span class="nav-icon">♫</span> Musiqa</button>
         <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span> Tahlil</button>
         <button class="nav-item" data-page="achievements"><span class="nav-icon">🏆</span> Yutuqlar</button>
       </nav>
@@ -192,6 +193,22 @@
         <section class="panel achievement-panel"><div class="panel-heading"><div><div class="eyebrow">MARRALAR</div><h2>Badge va yutuqlar</h2></div></div><div class="achievement-grid" id="achievementGrid"></div></section>
       </section>
 
+      <section class="page" id="page-music">
+        <div class="page-heading"><div><div class="eyebrow">VERTEX AUDIO / 05</div><h1>Musiqa maydoni</h1><p class="subheading">O‘zingizning treklaringizni tanlang va fokus ritmini yarating.</p></div><label class="button primary music-add-button" for="musicFiles">＋ Trek qo‘shish</label><input id="musicFiles" class="visually-hidden" type="file" accept="audio/*" multiple></div>
+        <div class="music-layout">
+          <section class="panel vinyl-player-panel">
+            <div class="music-panel-top"><span class="eyebrow">NOW PLAYING</span><span class="music-live-dot"><i></i> LOCAL PLAYER</span></div>
+            <div class="vinyl-stage"><div class="vinyl-disc" id="vinylDisc"><div class="vinyl-label"><span>VERTEX</span><b>V</b><small>PERSONAL AUDIO</small></div></div><div class="vinyl-arm"></div></div>
+            <div class="music-track-info"><span class="eyebrow" id="musicTrackArtist">YOUR LIBRARY</span><h2 id="musicTrackTitle">Trek tanlanmagan</h2><p id="musicTrackHint">MP3 yoki boshqa audio fayllarni qo‘shing.</p></div>
+            <div class="music-progress"><span id="musicCurrentTime">00:00</span><input id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Trek pozitsiyasi"><span id="musicDuration">00:00</span></div>
+            <div class="music-controls"><button id="musicPrev" class="music-control" aria-label="Oldingi trek">↶</button><button id="musicPlay" class="music-play" aria-label="Ijro etish">▶</button><button id="musicNext" class="music-control" aria-label="Keyingi trek">↷</button></div>
+            <div class="music-volume"><span>OVOZ</span><input id="musicVolume" type="range" min="0" max="100" value="70" aria-label="Musiqa ovozi"><span id="musicVolumeValue">70%</span></div>
+            <audio id="vertexAudio" preload="metadata"></audio>
+          </section>
+          <section class="panel music-playlist-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Playlist</h2><p class="subheading" id="musicTrackCount">0 ta trek</p></div><button class="text-button" id="musicClear">Tozalash</button></div><div class="music-empty" id="musicEmpty"><span>♫</span><strong>Playlist hozircha bo‘sh</strong><p>Qurilmangizdan audio fayl qo‘shing. Fayllar faqat shu brauzer seansida ishlatiladi.</p></div><div class="music-track-list" id="musicTrackList"></div><div class="music-footnote">Audio fayllar serverga yuklanmaydi. Sahifa yangilanganda treklarni qayta tanlash kerak bo‘lishi mumkin.</div></section>
+        </div>
+      </section>
+
       <section class="page" id="page-analytics">
         <div class="page-heading"><div><div class="eyebrow">MA’LUMOTLAR / 05</div><h1>Rivojlanish tahlili</h1><p class="subheading">Natijani kuzating, naqshlarni aniqlang va keyingi qadamni belgilang.</p></div></div>
         <div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>OXIRGI 7 KUN</span><span class="stat-symbol">▥</span></div><div class="stat-value"><strong id="analyticsWeekRate">0%</strong><span class="stat-note">odatlarni bajarish</span></div></article><article class="stat-card"><div class="stat-top"><span>OXIRGI 30 KUN</span><span class="stat-symbol">⌁</span></div><div class="stat-value"><strong id="analyticsMonthRate">0%</strong><span class="stat-note">odatlarni bajarish</span></div></article><article class="stat-card"><div class="stat-top"><span>ENG BARQAROR ODAT</span><span class="stat-symbol">↗</span></div><div class="stat-value"><strong class="text-stat" id="bestHabit">—</strong><span class="stat-note" id="bestHabitRate">Ma’lumot yig‘ilmoqda</span></div></article><article class="stat-card"><div class="stat-top"><span>BAJARILGANLAR</span><span class="stat-symbol">✓</span></div><div class="stat-value"><strong id="totalCompletions">0</strong><span class="stat-note">jami belgilangan kunlar</span></div></article></div>
@@ -226,7 +243,11 @@
             <form id="profileForm" class="settings-form"><label for="userNameInput">Ism yoki taxallus</label><input id="userNameInput" maxlength="40" placeholder="Masalan, Aziz" required><button class="button primary" type="submit">Profilni saqlash</button></form>
             <div class="settings-divider"></div>
             <div class="settings-section-head"><div class="settings-icon">◷</div><div><h2>Pomodoro taymeri</h2><p>Sessiya va tanaffus davomiyligini belgilang.</p></div></div>
-            <form id="timerSettingsForm" class="settings-form timer-settings-form"><div class="form-row"><label>Fokus (daqiqa)<input type="number" id="focusMinutes" min="1" max="120" required></label><label>Qisqa tanaffus<input type="number" id="shortMinutes" min="1" max="30" required></label><label>Uzun tanaffus<input type="number" id="longMinutes" min="1" max="60" required></label></div><button class="button primary" type="submit">Taymerni saqlash</button></form>
+            <form id="timerSettingsForm" class="settings-form timer-settings-form"><div class="timer-setting-grid">
+              <label>Fokus vaqti<div class="time-pair"><input type="number" id="focusHours" min="0" max="23" aria-label="Fokus soat" required><span>soat</span><input type="number" id="focusMinutes" min="0" max="59" aria-label="Fokus daqiqa" required><span>daq.</span><input type="number" id="focusSeconds" min="0" max="59" aria-label="Fokus soniya" required><span>son.</span></div></label>
+              <label>Qisqa tanaffus<div class="time-pair"><input type="number" id="shortHours" min="0" max="23" aria-label="Qisqa tanaffus soat" required><span>soat</span><input type="number" id="shortMinutes" min="0" max="59" aria-label="Qisqa tanaffus daqiqa" required><span>daq.</span><input type="number" id="shortSeconds" min="0" max="59" aria-label="Qisqa tanaffus soniya" required><span>son.</span></div></label>
+              <label>Uzun tanaffus<div class="time-pair"><input type="number" id="longHours" min="0" max="23" aria-label="Uzun tanaffus soat" required><span>soat</span><input type="number" id="longMinutes" min="0" max="59" aria-label="Uzun tanaffus daqiqa" required><span>daq.</span><input type="number" id="longSeconds" min="0" max="59" aria-label="Uzun tanaffus soniya" required><span>son.</span></div></label>
+            </div><button class="button primary" type="submit">Taymerni saqlash</button></form>
           </section>
           <section class="panel settings-panel reminder-settings-panel">
             <div class="settings-section-head"><div class="settings-icon">🔔</div><div><h2>Bildirishnomalar</h2><p>Vazifalar va odatlar uchun eslatmalarni yoqing.</p></div></div>

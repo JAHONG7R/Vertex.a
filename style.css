@@ -991,12 +991,12 @@ body{
   min-width:0;
 }
 @media(max-width:850px){
-  /* Keep the decorative artwork out of the compositor's fixed-scroll path. */
+  /* Keep the artwork fixed to the viewport while page content scrolls. */
   body::before{
-    position:absolute;
-    inset:0 0 auto;
-    height:100vh;
-    background-attachment:scroll !important;
+    position:fixed !important;
+    inset:0 !important;
+    height:100vh !important;
+    background-attachment:fixed !important;
     background-size:auto 82vh !important;
   }
   .sidebar{
@@ -1045,10 +1045,17 @@ body{
     overflow-x: clip;
     overflow-y: auto;
     touch-action: pan-y pinch-zoom;
-    background-image: none !important;
   }
-  /* The 2 MB statue artwork is decorative and expensive to repaint while scrolling. */
-  body::before { display: none !important; content: none !important; }
+  /* Preserve the statue artwork as a viewport-fixed background on touch devices. */
+  body::before {
+    display: block !important;
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    height: 100vh !important;
+    background-attachment: fixed !important;
+    background-size: auto 82vh !important;
+  }
   /* Remove GPU-heavy glass filters on mobile; keep the solid premium surfaces. */
   *, *::before, *::after {
     -webkit-backdrop-filter: none !important;
@@ -1095,50 +1102,3 @@ body{
 }
 
 /* Keep the stronger visual profile on desktop, where pointer/graphics resources allow it. */
-
-/* V19 — analog clock face, personal music deck, and per-tap organic ripple */
-.timer-ring-inner{position:relative;isolation:isolate;overflow:hidden}
-.clock-face{position:absolute;inset:13%;z-index:0;border:1px solid rgba(212,243,74,.13);border-radius:50%;opacity:.52;background:repeating-conic-gradient(from -1deg,rgba(212,243,74,.45) 0deg 1deg,transparent 1deg 30deg);mask:radial-gradient(circle,transparent 0 83%,#000 84% 100%);pointer-events:none}
-.clock-face:before{content:"";position:absolute;inset:9%;border:1px solid rgba(212,243,74,.08);border-radius:50%}
-.clock-hand{position:absolute;left:50%;bottom:50%;display:block;width:2px;border-radius:4px;transform-origin:50% 100%;background:var(--lime);box-shadow:0 0 8px color-mix(in srgb,var(--lime) 35%,transparent);}
-.clock-hour{height:23%;width:3px;opacity:.48}
-.clock-minute{height:34%;opacity:.6}
-.clock-second{height:40%;width:1px;background:#fff;opacity:.38}
-.clock-pin{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--lime);transform:translate(-50%,-50%);box-shadow:0 0 9px var(--lime)}
-.timer-ring-inner>.eyebrow,.timer-ring-inner>strong,.timer-ring-inner>.timer-sub{position:relative;z-index:2;text-shadow:0 2px 12px #10130c}
-.music-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:15px;max-width:1100px}
-.music-player-panel{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 22px}
-.music-disc-stage{width:210px;height:210px;position:relative;display:grid;place-items:center;margin:5px auto 22px}
-.music-disc{width:190px;height:190px;border-radius:50%;position:relative;z-index:1;border:1px solid #515849;background:repeating-radial-gradient(circle at center,#171a16 0 3px,#252a23 4px 5px,#11140f 6px 8px);box-shadow:0 12px 32px #0009,inset 0 0 0 8px #ffffff08,inset 0 0 0 35px #0002;display:grid;place-items:center}
-.music-disc:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid #ffffff12}
-.music-disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 18%,#ffffff12 20%,transparent 24% 55%,#ffffff0b 60%,transparent 66%);}
-.music-disc.playing{animation:vertex-disc-spin 5s linear infinite}
-@keyframes vertex-disc-spin{to{transform:rotate(360deg)}}
-.disc-label{width:68px;height:68px;border-radius:50%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#38442b,#171d13 72%);border:1px solid #78875a;box-shadow:0 0 20px #d4f34a16}
-.disc-label span{font-weight:800;font-size:25px;color:var(--lime);line-height:1}
-.disc-label small{font:6px "Space Mono",monospace;letter-spacing:1px;color:#aab39c;margin-top:4px}
-.disc-glow{position:absolute;inset:15px;border-radius:50%;background:var(--lime);filter:blur(40px);opacity:.08}
-.music-now-playing{width:100%;min-width:0}
-.music-now-playing h2{font-size:19px;margin:8px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.music-now-playing p{font-size:10px;color:var(--muted);margin:0}
-.music-progress-wrap{width:100%;display:flex;align-items:center;gap:9px;margin:22px 0 12px;font:9px "Space Mono",monospace;color:var(--muted-2)}
-.music-progress-wrap input,.music-volume input{flex:1;min-width:0;accent-color:var(--lime)}
-.music-controls{display:flex;align-items:center;justify-content:center;gap:25px}
-.music-controls button{width:38px;height:38px;border:1px solid #39432d;border-radius:50%;background:#20271a;color:#cbd4bd;font-size:13px}
-.music-controls .music-play-button{width:52px;height:52px;background:var(--lime);color:#14190e;border:0;font-size:17px;box-shadow:0 0 24px #d4f34a24}
-.music-volume{width:100%;display:flex;align-items:center;gap:10px;margin-top:21px;color:var(--muted-2);font:8px "Space Mono",monospace}
-.music-playlist-panel{min-width:0}
-.music-playlist{display:grid;gap:6px;min-height:300px;max-height:420px;overflow:auto}
-.music-empty{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:25px}
-.music-empty>span{width:48px;height:48px;border:1px solid #3c482e;border-radius:15px;display:grid;place-items:center;color:var(--lime);font-size:23px;background:#252d1d;margin-bottom:13px}
-.music-empty strong{font-size:12px;color:var(--text)}
-.music-empty p{font-size:10px;line-height:1.7;max-width:230px}
-.music-track{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1px solid #2c3425;border-radius:10px;background:#1a1f16;color:var(--text);cursor:pointer}
-.music-track.active{border-color:#748b48;background:#252e1c;box-shadow:inset 3px 0 var(--lime)}
-.track-index{width:26px;height:26px;flex:none;border-radius:8px;background:#2a3321;color:var(--lime);display:grid;place-items:center;font:10px "Space Mono",monospace}
-.track-meta{min-width:0;flex:1}.track-meta strong,.track-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-meta strong{font-size:10px}.track-meta small{font-size:8px;color:var(--muted-2);margin-top:4px}.track-state{font:7px "Space Mono",monospace;color:var(--lime)}
-.music-playlist-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #30372a;margin-top:15px;padding-top:13px;font:8px "Space Mono",monospace;color:var(--muted-2)}
-.music-playlist-foot button{border:0;background:none;color:var(--muted);font-size:9px}
-.vertex-water-ripple i{animation-duration:var(--ripple-duration,1s);animation-delay:var(--ripple-delay,0s);}
-@keyframes vertex-water-ring{0%{opacity:var(--ripple-opacity,.8);transform:translate(-50%,-50%) scale(.12)}28%{opacity:.68}68%{opacity:.3}100%{opacity:0;transform:translate(-50%,-50%) scale(var(--ripple-scale,9))}}
-@media(max-width:760px){.music-layout{grid-template-columns:1fr}.music-playlist{max-height:330px}.music-player-panel{padding:22px 17px}}

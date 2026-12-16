@@ -57,7 +57,6 @@
         <button class="nav-item" data-page="habits"><span class="nav-icon">◉</span> Odatlar</button>
         <button class="nav-item" data-page="planner"><span class="nav-icon">▦</span> Rejalashtiruvchi</button>
         <button class="nav-item" data-page="pomodoro"><span class="nav-icon">◷</span> Fokus taymeri</button>
-        <button class="nav-item" data-page="music"><span class="nav-icon">♫</span> Musiqa</button>
         <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span> Tahlil</button>
         <button class="nav-item" data-page="achievements"><span class="nav-icon">🏆</span> Yutuqlar</button>
       </nav>
@@ -144,7 +143,7 @@
 
       <section class="page" id="page-pomodoro">
         <div class="page-heading"><div><div class="eyebrow">CHUQUR ISH / 04</div><h1>Fokus taymeri</h1><p class="subheading">Bitta vazifaga e’tibor qarating, keyin qisqa tanaffus qiling.</p></div></div>
-        <div class="pomodoro-layout"><section class="panel timer-panel"><div class="timer-tabs" id="timerModes"><button class="timer-tab active" data-mode="focus">Fokus</button><button class="timer-tab" data-mode="short">Qisqa tanaffus</button><button class="timer-tab" data-mode="long">Uzun tanaffus</button></div><div class="timer-ring" id="timerRing"><div class="timer-ring-inner"><div class="clock-face" aria-hidden="true"><i class="clock-tick"></i><i class="clock-hand clock-hour" id="clockHour"></i><i class="clock-hand clock-minute" id="clockMinute"></i><i class="clock-hand clock-second" id="clockSecond"></i><i class="clock-pin"></i></div><span class="eyebrow" id="timerModeLabel">FOCUS SESSION</span><strong id="mainTimer">25:00</strong><span class="timer-sub" id="timerStatus">DIQQATNI JAMLANG</span></div></div><div class="timer-controls"><button class="button primary timer-start" id="timerStart">▶ Boshlash</button><button class="button secondary" id="timerReset">↺ Qayta</button></div><div class="session-count"><span>BUGUNGI SESSIYALAR</span><strong id="sessionCount">0</strong></div></section><aside class="panel timer-notes"><div class="eyebrow">FOKUS QOIDALARI</div><h2>Vaqtingizni ongli boshqaring.</h2><div class="focus-rule"><span>01</span><div><strong>Bitta vazifani tanlang</strong><p>Taymer tugaguncha shu ishga e’tibor qarating.</p></div></div><div class="focus-rule"><span>02</span><div><strong>Chalg‘ituvchilarni chetga oling</strong><p>Bildirishnomalarni vaqtincha o‘chirib qo‘ying.</p></div></div><div class="focus-rule"><span>03</span><div><strong>Tanaffusni ham rejalang</strong><p>Qisqa tanaffus diqqatni tiklashga yordam beradi.</p></div></div><button class="text-button" data-goto="settings">Taymer sozlamalari <span>↗</span></button></aside></div>
+        <div class="pomodoro-layout"><section class="panel timer-panel"><div class="timer-tabs" id="timerModes"><button class="timer-tab active" data-mode="focus">Fokus</button><button class="timer-tab" data-mode="short">Qisqa tanaffus</button><button class="timer-tab" data-mode="long">Uzun tanaffus</button></div><div class="timer-ring" id="timerRing"><div class="timer-ring-inner"><span class="eyebrow" id="timerModeLabel">FOCUS SESSION</span><strong id="mainTimer">25:00</strong><span class="timer-sub" id="timerStatus">DIQQATNI JAMLANG</span></div></div><div class="timer-controls"><button class="button primary timer-start" id="timerStart">▶ Boshlash</button><button class="button secondary" id="timerReset">↺ Qayta</button></div><div class="session-count"><span>BUGUNGI SESSIYALAR</span><strong id="sessionCount">0</strong></div></section><aside class="panel timer-notes"><div class="eyebrow">FOKUS QOIDALARI</div><h2>Vaqtingizni ongli boshqaring.</h2><div class="focus-rule"><span>01</span><div><strong>Bitta vazifani tanlang</strong><p>Taymer tugaguncha shu ishga e’tibor qarating.</p></div></div><div class="focus-rule"><span>02</span><div><strong>Chalg‘ituvchilarni chetga oling</strong><p>Bildirishnomalarni vaqtincha o‘chirib qo‘ying.</p></div></div><div class="focus-rule"><span>03</span><div><strong>Tanaffusni ham rejalang</strong><p>Qisqa tanaffus diqqatni tiklashga yordam beradi.</p></div></div><button class="text-button" data-goto="settings">Taymer sozlamalari <span>↗</span></button></aside></div>
         <aside class="vertex-sound-dock" id="vertexSoundDock" aria-label="Focus Sounds mixer">
     <div class="sound-dock-head"><div><span class="sound-kicker">VERTEX AUDIO</span><strong>Focus Sounds</strong></div><button type="button" class="sound-collapse" id="soundCollapse" aria-label="Yig‘ish">−</button></div>
     <div class="sound-dock-body" id="soundDockBody">
@@ -180,20 +179,6 @@
 
       </section>
 
-      <section class="page" id="page-music">
-        <div class="page-heading"><div><div class="eyebrow">VERTEX AUDIO</div><h1>Musiqa va fokus</h1><p>O‘zingizning treklaringiz bilan shaxsiy playlist yarating.</p></div><label class="button primary file-button" for="musicFiles">＋ Trek qo‘shish</label><input id="musicFiles" type="file" accept="audio/*" multiple hidden></div>
-        <div class="music-layout">
-          <section class="panel music-player-panel">
-            <div class="music-disc-stage"><div class="music-disc" id="musicDisc"><div class="disc-label"><span>V</span><small>VERTEX AUDIO</small></div></div><div class="disc-glow"></div></div>
-            <div class="music-now-playing"><div class="eyebrow">NOW PLAYING</div><h2 id="musicTrackTitle">Hali trek tanlanmagan</h2><p id="musicTrackArtist">Playlistga audio fayllaringizni qo‘shing</p></div>
-            <div class="music-progress-wrap"><span id="musicCurrentTime">0:00</span><input type="range" id="musicProgress" min="0" max="1000" value="0" aria-label="Musiqa davomiyligi"><span id="musicDuration">0:00</span></div>
-            <div class="music-controls"><button type="button" id="musicPrev" aria-label="Oldingi trek">|◀</button><button type="button" id="musicPlay" class="music-play-button" aria-label="Ijro etish">▶</button><button type="button" id="musicNext" aria-label="Keyingi trek">▶|</button></div>
-            <div class="music-volume"><span>VOL</span><input type="range" id="musicVolume" min="0" max="100" value="70" aria-label="Ovoz balandligi"><span id="musicVolumeValue">70%</span></div>
-            <audio id="vertexAudio" preload="metadata"></audio>
-          </section>
-          <section class="panel music-playlist-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Diskli playlist</h2></div><span class="status-pill" id="musicTrackCount">0 TREK</span></div><div class="music-playlist" id="musicPlaylist"><div class="music-empty"><span>♫</span><strong>Playlist hozircha bo‘sh</strong><p>“Trek qo‘shish” orqali qurilmangizdan audio fayllarni tanlang.</p></div></div><div class="music-playlist-foot"><span>LOCAL PLAYLIST</span><button type="button" id="musicClear">Tozalash</button></div></section>
-        </div>
-      </section>
       <section class="page" id="page-achievements">
         <div class="page-heading"><div><div class="eyebrow">RIVOJLANISH / 06</div><h1>Yutuqlar va darajalar</h1><p class="subheading">Har bir kichik qadam tajriba va yangi marralarni olib keladi.</p></div></div>
         <div class="stats-grid gamification-stats">
@@ -318,10 +303,9 @@
    ripple.style.left=e.clientX+'px';
    ripple.style.top=e.clientY+'px';
    ripple.innerHTML='<i></i><i></i><i></i><b></b>';
-   ripple.querySelectorAll('i').forEach((ring,index)=>{const spread=6.5+Math.random()*6.5;const duration=820+Math.random()*420;ring.style.setProperty('--ripple-scale',spread.toFixed(2));ring.style.setProperty('--ripple-duration',duration.toFixed(0)+'ms');ring.style.setProperty('--ripple-delay',(index*75+Math.random()*65).toFixed(0)+'ms');ring.style.width=(12+Math.random()*13).toFixed(1)+'px';ring.style.height=ring.style.width;ring.style.opacity=String(.55+Math.random()*.35);});
    document.body.appendChild(ripple);
    const glow=document.createElement('span');glow.className='vertex-touch-glow';glow.setAttribute('aria-hidden','true');glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';document.body.appendChild(glow);window.setTimeout(()=>glow.remove(),720);
-   window.setTimeout(()=>ripple.remove(),1550);
+   window.setTimeout(()=>ripple.remove(),1150);
   }
   if(prefs.clickSound&&!reduced())try{
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;

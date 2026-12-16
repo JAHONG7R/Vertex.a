@@ -689,7 +689,6 @@ function goTo(page) {
     habits: 'ODATLAR',
     planner: 'REJALASHTIRUVCHI',
     pomodoro: 'FOKUS TAYMERI',
-    music: 'MUSIQA',
     analytics: 'TAHLIL',
     achievements: 'YUTUQLAR',
     settings: 'SOZLAMALAR'
@@ -698,7 +697,6 @@ function goTo(page) {
   $('#sidebar').classList.remove('open');
   if (page === 'planner') renderPlanner();
   if (page === 'pomodoro') renderTimer();
-  if (page === 'music') renderMusicPlaylist();
   if (page === 'analytics') renderAnalytics();
   if (page === 'achievements') renderAchievements();
   if (page === 'settings') renderSettings();
@@ -1456,14 +1454,6 @@ function renderTimer() {
   $('#timerModeLabel').textContent = labels[mode][0];
   $('#timerStatus').textContent = timerRunning ? 'SESSIYA DAVOM ETMOQDA' : labels[mode][1];
   $('#mainTimer').textContent = formatTime(timerSeconds);
-  const total = Math.max(1, modeDuration(mode));
-  const elapsed = total - timerSeconds;
-  const secondHand = document.getElementById('clockSecond');
-  const minuteHand = document.getElementById('clockMinute');
-  const hourHand = document.getElementById('clockHour');
-  if (secondHand) secondHand.style.transform = `translateX(-50%) rotate(${(elapsed % 60) * 6}deg)`;
-  if (minuteHand) minuteHand.style.transform = `translateX(-50%) rotate(${(elapsed / 60) * 6}deg)`;
-  if (hourHand) hourHand.style.transform = `translateX(-50%) rotate(${(elapsed / 3600) * 30}deg)`;
   $('#timerStart').innerHTML = timerRunning ? 'Ⅱ Pauza' : '▶ Davom etish';
   $('#sessionCount').textContent = state.pomodoro.sessions;
   $$('#timerModes .timer-tab').forEach(button => {
@@ -2436,46 +2426,8 @@ const VertexFocusAudio = (() => {
   return {init,stopAll};
 })();
 
-let musicTracks = [];
-let musicIndex = -1;
-function musicTime(value) { if (!Number.isFinite(value) || value < 0) return '0:00'; const m=Math.floor(value/60), s=Math.floor(value%60); return `${m}:${String(s).padStart(2,'0')}`; }
-function renderMusicPlaylist() {
-  const list=document.getElementById('musicPlaylist'); if(!list) return;
-  const count=document.getElementById('musicTrackCount'); if(count) count.textContent=`${musicTracks.length} TREK`;
-  if(!musicTracks.length){list.innerHTML='<div class="music-empty"><span>♫</span><strong>Playlist hozircha bo‘sh</strong><p>“Trek qo‘shish” orqali qurilmangizdan audio fayllarni tanlang.</p></div>';return;}
-  list.innerHTML=musicTracks.map((t,i)=>`<button type="button" class="music-track ${i===musicIndex?'active':''}" data-track-index="${i}"><span class="track-index">${i===musicIndex?'♫':String(i+1).padStart(2,'0')}</span><span class="track-meta"><strong>${escapeHTML(t.name)}</strong><small>${t.duration?musicTime(t.duration):'Audio trek'}</small></span><span class="track-state">${i===musicIndex?'NOW':''}</span></button>`).join('');
-}
-function selectMusicTrack(index, autoplay=true) {
-  if(index<0||index>=musicTracks.length)return;
-  musicIndex=index; const track=musicTracks[index], audio=document.getElementById('vertexAudio');
-  audio.src=track.url; audio.load();
-  document.getElementById('musicTrackTitle').textContent=track.name;
-  document.getElementById('musicTrackArtist').textContent='Sizning qurilmangizdan · Local audio';
-  document.getElementById('musicDisc').classList.toggle('playing',autoplay);
-  document.getElementById('musicPlay').textContent=autoplay?'Ⅱ':'▶';
-  renderMusicPlaylist(); if(autoplay) audio.play().catch(()=>{document.getElementById('musicDisc').classList.remove('playing');document.getElementById('musicPlay').textContent='▶';});
-}
-function initMusicPlayer(){
-  const audio=document.getElementById('vertexAudio'); if(!audio||audio.dataset.bound)return; audio.dataset.bound='1';
-  const files=document.getElementById('musicFiles');
-  files?.addEventListener('change',e=>{const chosen=[...e.target.files||[]].filter(f=>f.type.startsWith('audio/'));chosen.forEach(file=>musicTracks.push({name:file.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(file),duration:0}));renderMusicPlaylist();if(musicIndex<0&&musicTracks.length)selectMusicTrack(0,false);e.target.value='';});
-  document.getElementById('musicPlaylist')?.addEventListener('click',e=>{const row=e.target.closest('[data-track-index]');if(row)selectMusicTrack(Number(row.dataset.trackIndex));});
-  document.getElementById('musicPlay')?.addEventListener('click',()=>{if(musicIndex<0){if(musicTracks.length)selectMusicTrack(0);return;}if(audio.paused){audio.play().catch(()=>{});}else audio.pause();});
-  document.getElementById('musicPrev')?.addEventListener('click',()=>{if(musicTracks.length)selectMusicTrack((musicIndex-1+musicTracks.length)%musicTracks.length);});
-  document.getElementById('musicNext')?.addEventListener('click',()=>{if(musicTracks.length)selectMusicTrack((musicIndex+1)%musicTracks.length);});
-  document.getElementById('musicClear')?.addEventListener('click',()=>{audio.pause();musicTracks.forEach(t=>URL.revokeObjectURL(t.url));musicTracks=[];musicIndex=-1;document.getElementById('musicTrackTitle').textContent='Hali trek tanlanmagan';document.getElementById('musicTrackArtist').textContent='Playlistga audio fayllaringizni qo‘shing';document.getElementById('musicDisc').classList.remove('playing');document.getElementById('musicPlay').textContent='▶';renderMusicPlaylist();});
-  const volume=document.getElementById('musicVolume');volume?.addEventListener('input',()=>{audio.volume=Number(volume.value)/100;document.getElementById('musicVolumeValue').textContent=volume.value+'%';});audio.volume=.7;
-  const progress=document.getElementById('musicProgress');progress?.addEventListener('input',()=>{if(audio.duration)audio.currentTime=(Number(progress.value)/1000)*audio.duration;});
-  audio.addEventListener('loadedmetadata',()=>{if(musicIndex>=0)musicTracks[musicIndex].duration=audio.duration;const d=document.getElementById('musicDuration');if(d)d.textContent=musicTime(audio.duration);renderMusicPlaylist();});
-  audio.addEventListener('timeupdate',()=>{if(!audio.duration)return;document.getElementById('musicProgress').value=String(Math.round(audio.currentTime/audio.duration*1000));document.getElementById('musicCurrentTime').textContent=musicTime(audio.currentTime);});
-  audio.addEventListener('play',()=>{document.getElementById('musicDisc').classList.add('playing');document.getElementById('musicPlay').textContent='Ⅱ';});
-  audio.addEventListener('pause',()=>{document.getElementById('musicDisc').classList.remove('playing');document.getElementById('musicPlay').textContent='▶';});
-  audio.addEventListener('ended',()=>{if(musicTracks.length)selectMusicTrack((musicIndex+1)%musicTracks.length);});
-}
-
 function init() {
   renderHabitPickers();
-  initMusicPlayer();
   state = loadState();
   restoreTimer();
   plannerDate = today();

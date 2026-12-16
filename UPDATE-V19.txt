@@ -1,0 +1,8 @@
+VERTEX V19 UPDATE
+
+1. Ripple animation now uses per-tap randomized ring size, timing, delay, and diameter to reduce the repeated identical pulse effect.
+2. Added a Music page with a rotating vinyl-style disc, playlist, previous/play/next controls, progress, and volume.
+3. Music player accepts audio files selected from the device. Tracks are local to the current browser session; they are not uploaded or permanently stored.
+4. Focus Timer now has an analog clock-face layer with moving hands while retaining the existing countdown and session logic.
+
+Validation: JavaScript syntax checked with Node.js. Please test playback with local audio files on the target Android browser/device.

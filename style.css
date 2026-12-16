@@ -1030,3 +1030,68 @@ body{
     box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.2) !important;
   }
 }
+
+/* V18 — Android low-overhead scrolling profile.
+   The previous mobile overrides still left several large blur layers active.
+   On touch-sized screens, remove decorative compositor work instead of
+   stacking more scroll hacks on top of it. */
+@media (max-width: 850px), (pointer: coarse) {
+  html, body {
+    scroll-behavior: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;
+  }
+  body {
+    overflow-x: clip;
+    overflow-y: auto;
+    touch-action: pan-y pinch-zoom;
+    background-image: none !important;
+  }
+  /* The 2 MB statue artwork is decorative and expensive to repaint while scrolling. */
+  body::before { display: none !important; content: none !important; }
+  /* Remove GPU-heavy glass filters on mobile; keep the solid premium surfaces. */
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .sidebar, .topbar, .panel, .stat-card, .task-panel,
+  .smart-card, .prediction-card, .personal-coach-card,
+  .coach-plan-card, .achievement-card, .long-term-select,
+  .quote-banner, .vertex-sound-dock, .toast, .modal,
+  .entry-reminder, .sound-layer {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* Avoid blur, glow and animated repaint work during ordinary scrolling. */
+  .vertex-touch-glow, .vertex-water-ripple { display: none !important; }
+  .page, .stat-value > strong, .progress-fill, .level-fill,
+  .habit-stat-track i, .prediction-track span {
+    animation: none !important;
+  }
+  .progress-fill, .level-fill, .habit-stat-track i,
+  .prediction-track span { transition: none !important; will-change: auto !important; }
+  .panel, .stat-card, .task-panel, .smart-card,
+  .prediction-card, .personal-coach-card, .coach-plan-card,
+  .achievement-card, .long-term-select, .quote-banner {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  .stat-card::after, .dashboard-grid > .panel::after,
+  .progress-fill::after, .level-fill::after,
+  .habit-stat-track i::after, .prediction-track span::after {
+    display: none !important;
+    animation: none !important;
+  }
+  .stat-card, .panel, .button, .nav-item, .sound-layer {
+    transition: none !important;
+  }
+  .stat-card:hover, .panel:hover, .achievement-card:hover,
+  .button:hover, .nav-item:hover {
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+  .main-content { min-width: 0; }
+}
+
+/* Keep the stronger visual profile on desktop, where pointer/graphics resources allow it. */

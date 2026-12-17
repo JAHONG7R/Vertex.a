@@ -1,0 +1,14 @@
+VERTEX — V20 UPDATE
+
+- Music player moved from its own navigation page into the Focus Timer page.
+- Added an integrated Focus Music section with rotating vinyl disc visual.
+- Added shuffle and repeat modes (off / playlist / single track).
+- Improved previous-track behavior: tap once near track start to go to previous track; otherwise restart current track.
+- Kept local audio file handling: tracks are selected from the device and are not uploaded to a server. Reselect them after refreshing the page.
+- Kept the existing Focus Sounds ambience mixer below the music player.
+- No changes to the existing timer duration settings or habit data logic.
+
+Validation:
+- JavaScript syntax check passed with Node.js.
+- HTML checked for duplicate IDs and correct music placement.
+- Actual Android/browser playback and layout still require device testing.

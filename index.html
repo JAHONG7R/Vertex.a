@@ -57,7 +57,6 @@
         <button class="nav-item" data-page="habits"><span class="nav-icon">◉</span> Odatlar</button>
         <button class="nav-item" data-page="planner"><span class="nav-icon">▦</span> Rejalashtiruvchi</button>
         <button class="nav-item" data-page="pomodoro"><span class="nav-icon">◷</span> Fokus taymeri</button>
-        <button class="nav-item" data-page="music"><span class="nav-icon">♫</span> Musiqa</button>
         <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span> Tahlil</button>
         <button class="nav-item" data-page="achievements"><span class="nav-icon">🏆</span> Yutuqlar</button>
       </nav>
@@ -145,6 +144,21 @@
       <section class="page" id="page-pomodoro">
         <div class="page-heading"><div><div class="eyebrow">CHUQUR ISH / 04</div><h1>Fokus taymeri</h1><p class="subheading">Bitta vazifaga e’tibor qarating, keyin qisqa tanaffus qiling.</p></div></div>
         <div class="pomodoro-layout"><section class="panel timer-panel"><div class="timer-tabs" id="timerModes"><button class="timer-tab active" data-mode="focus">Fokus</button><button class="timer-tab" data-mode="short">Qisqa tanaffus</button><button class="timer-tab" data-mode="long">Uzun tanaffus</button></div><div class="timer-ring" id="timerRing"><div class="timer-ring-inner"><span class="eyebrow" id="timerModeLabel">FOCUS SESSION</span><strong id="mainTimer">25:00</strong><span class="timer-sub" id="timerStatus">DIQQATNI JAMLANG</span></div></div><div class="timer-controls"><button class="button primary timer-start" id="timerStart">▶ Boshlash</button><button class="button secondary" id="timerReset">↺ Qayta</button></div><div class="session-count"><span>BUGUNGI SESSIYALAR</span><strong id="sessionCount">0</strong></div></section><aside class="panel timer-notes"><div class="eyebrow">FOKUS QOIDALARI</div><h2>Vaqtingizni ongli boshqaring.</h2><div class="focus-rule"><span>01</span><div><strong>Bitta vazifani tanlang</strong><p>Taymer tugaguncha shu ishga e’tibor qarating.</p></div></div><div class="focus-rule"><span>02</span><div><strong>Chalg‘ituvchilarni chetga oling</strong><p>Bildirishnomalarni vaqtincha o‘chirib qo‘ying.</p></div></div><div class="focus-rule"><span>03</span><div><strong>Tanaffusni ham rejalang</strong><p>Qisqa tanaffus diqqatni tiklashga yordam beradi.</p></div></div><button class="text-button" data-goto="settings">Taymer sozlamalari <span>↗</span></button></aside></div>
+        <section class="focus-music-section" aria-label="Focus musiqa pleyeri">
+          <div class="focus-music-heading"><div><div class="eyebrow">VERTEX AUDIO / FOCUS MODE</div><h2>Fokus musiqasi</h2><p>O‘zingizning treklaringiz bilan diqqat muhitini yarating.</p></div><label class="button primary music-add-button" for="musicFiles">＋ Trek qo‘shish</label><input id="musicFiles" class="visually-hidden" type="file" accept="audio/*" multiple></div>
+          <div class="music-layout">
+            <section class="panel vinyl-player-panel">
+              <div class="music-panel-top"><span class="eyebrow">NOW PLAYING</span><span class="music-live-dot"><i></i> LOCAL PLAYER</span></div>
+              <div class="vinyl-stage"><div class="vinyl-disc" id="vinylDisc"><div class="vinyl-label"><span>VERTEX</span><b>V</b><small>PERSONAL AUDIO</small></div></div><div class="vinyl-arm"></div><div class="vinyl-glow"></div></div>
+              <div class="music-track-info"><span class="eyebrow" id="musicTrackArtist">YOUR LIBRARY</span><h2 id="musicTrackTitle">Trek tanlanmagan</h2><p id="musicTrackHint">MP3 yoki boshqa audio fayllarni qo‘shing.</p></div>
+              <div class="music-progress"><span id="musicCurrentTime">00:00</span><input id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Trek pozitsiyasi"><span id="musicDuration">00:00</span></div>
+              <div class="music-controls music-main-controls"><button id="musicShuffle" class="music-mode-button" type="button" aria-label="Aralashtirib ijro etish" aria-pressed="false" title="Shuffle">⤨</button><button id="musicPrev" class="music-control" aria-label="Oldingi trek">↶</button><button id="musicPlay" class="music-play" aria-label="Ijro etish">▶</button><button id="musicNext" class="music-control" aria-label="Keyingi trek">↷</button><button id="musicRepeat" class="music-mode-button" type="button" aria-label="Takrorlash rejimi: o‘chiq" aria-pressed="false" title="Repeat: off">↻</button></div>
+              <div class="music-volume"><span>OVOZ</span><input id="musicVolume" type="range" min="0" max="100" value="70" aria-label="Musiqa ovozi"><span id="musicVolumeValue">70%</span></div>
+              <audio id="vertexAudio" preload="metadata"></audio>
+            </section>
+            <section class="panel music-playlist-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Playlist</h2><p class="subheading" id="musicTrackCount">0 ta trek</p></div><button class="text-button" id="musicClear">Tozalash</button></div><div class="music-empty" id="musicEmpty"><span>♫</span><strong>Playlist hozircha bo‘sh</strong><p>Qurilmangizdan audio fayl qo‘shing. Fayllar faqat shu brauzer seansida ishlatiladi.</p><label class="button secondary" for="musicFiles">＋ Audio tanlash</label></div><div class="music-track-list" id="musicTrackList"></div><div class="music-footnote">Audio fayllar serverga yuklanmaydi. Sahifa yangilanganda treklarni qayta tanlash kerak bo‘lishi mumkin.</div></section>
+          </div>
+        </section>
         <aside class="vertex-sound-dock" id="vertexSoundDock" aria-label="Focus Sounds mixer">
     <div class="sound-dock-head"><div><span class="sound-kicker">VERTEX AUDIO</span><strong>Focus Sounds</strong></div><button type="button" class="sound-collapse" id="soundCollapse" aria-label="Yig‘ish">−</button></div>
     <div class="sound-dock-body" id="soundDockBody">
@@ -191,22 +205,6 @@
         <section class="panel game-level-panel"><div class="panel-heading"><div><div class="eyebrow">KEYINGI BOSQICH</div><h2 id="nextLevelLabel">2-darajaga yo‘l</h2></div><strong id="levelProgressText">0 / 100 XP</strong></div><div class="progress-track level-track"><div class="progress-fill" id="levelProgressBar" style="width:0%"></div></div><p class="subheading" id="levelRewardText">Har bir odat bajarilishi sizga 10 XP beradi.</p></section>
         <section class="panel game-habits-panel"><div class="panel-heading"><div><div class="eyebrow">TAJRIBA MANBALARI</div><h2>Odatlar reytingi</h2></div><span class="legend">Har bir bajarilish = 10 XP</span></div><div id="habitXPList" class="habit-stat-list"></div></section>
         <section class="panel achievement-panel"><div class="panel-heading"><div><div class="eyebrow">MARRALAR</div><h2>Badge va yutuqlar</h2></div></div><div class="achievement-grid" id="achievementGrid"></div></section>
-      </section>
-
-      <section class="page" id="page-music">
-        <div class="page-heading"><div><div class="eyebrow">VERTEX AUDIO / 05</div><h1>Musiqa maydoni</h1><p class="subheading">O‘zingizning treklaringizni tanlang va fokus ritmini yarating.</p></div><label class="button primary music-add-button" for="musicFiles">＋ Trek qo‘shish</label><input id="musicFiles" class="visually-hidden" type="file" accept="audio/*" multiple></div>
-        <div class="music-layout">
-          <section class="panel vinyl-player-panel">
-            <div class="music-panel-top"><span class="eyebrow">NOW PLAYING</span><span class="music-live-dot"><i></i> LOCAL PLAYER</span></div>
-            <div class="vinyl-stage"><div class="vinyl-disc" id="vinylDisc"><div class="vinyl-label"><span>VERTEX</span><b>V</b><small>PERSONAL AUDIO</small></div></div><div class="vinyl-arm"></div></div>
-            <div class="music-track-info"><span class="eyebrow" id="musicTrackArtist">YOUR LIBRARY</span><h2 id="musicTrackTitle">Trek tanlanmagan</h2><p id="musicTrackHint">MP3 yoki boshqa audio fayllarni qo‘shing.</p></div>
-            <div class="music-progress"><span id="musicCurrentTime">00:00</span><input id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Trek pozitsiyasi"><span id="musicDuration">00:00</span></div>
-            <div class="music-controls"><button id="musicPrev" class="music-control" aria-label="Oldingi trek">↶</button><button id="musicPlay" class="music-play" aria-label="Ijro etish">▶</button><button id="musicNext" class="music-control" aria-label="Keyingi trek">↷</button></div>
-            <div class="music-volume"><span>OVOZ</span><input id="musicVolume" type="range" min="0" max="100" value="70" aria-label="Musiqa ovozi"><span id="musicVolumeValue">70%</span></div>
-            <audio id="vertexAudio" preload="metadata"></audio>
-          </section>
-          <section class="panel music-playlist-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Playlist</h2><p class="subheading" id="musicTrackCount">0 ta trek</p></div><button class="text-button" id="musicClear">Tozalash</button></div><div class="music-empty" id="musicEmpty"><span>♫</span><strong>Playlist hozircha bo‘sh</strong><p>Qurilmangizdan audio fayl qo‘shing. Fayllar faqat shu brauzer seansida ishlatiladi.</p></div><div class="music-track-list" id="musicTrackList"></div><div class="music-footnote">Audio fayllar serverga yuklanmaydi. Sahifa yangilanganda treklarni qayta tanlash kerak bo‘lishi mumkin.</div></section>
-        </div>
       </section>
 
       <section class="page" id="page-analytics">

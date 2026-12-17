@@ -1135,3 +1135,31 @@ html[data-vertex-theme="light"] .vinyl-player-panel,html[data-vertex-theme="ligh
 @media(max-width:560px){.timer-ring-inner strong{font-size:40px;letter-spacing:-1.5px}.timer-setting-grid{gap:16px}.time-pair input{width:62px!important}.vinyl-player-panel{padding:19px}.vinyl-stage{margin:24px auto 18px}.music-track-info h2{font-size:19px}.music-controls{margin:17px 0}}
 @media(prefers-reduced-motion:reduce){.vinyl-disc.spinning{animation:none}}
 .orb-inner strong{font-size:clamp(21px,2.2vw,29px);letter-spacing:-1.5px}
+
+/* V20 — Integrated Focus Audio deck */
+.focus-music-section{margin:22px 0 20px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(212,243,74,.045),transparent 38%),var(--panel);box-shadow:0 18px 45px #0002}
+.focus-music-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
+.focus-music-heading h2{font-size:21px;letter-spacing:-.6px;margin:6px 0 4px}
+.focus-music-heading p{font-size:10px;color:var(--muted);margin:0}
+.focus-music-heading .music-add-button{flex:none}
+.focus-music-section .music-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:13px}
+.focus-music-section .vinyl-player-panel{min-height:unset;padding:21px;background:radial-gradient(ellipse at 50% 38%,rgba(212,243,74,.095),transparent 47%),var(--panel)}
+.focus-music-section .music-playlist-panel{min-height:unset;padding:21px}
+.focus-music-section .vinyl-stage{width:min(100%,260px);margin:19px auto 17px}
+.vinyl-stage:after{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,transparent 55%,rgba(212,243,74,.11));filter:blur(13px);opacity:0;transition:opacity .35s;pointer-events:none}
+.vinyl-stage.is-playing:after{opacity:1}
+.vinyl-arm{transition:transform .45s cubic-bezier(.2,.8,.2,1);transform:rotate(-12deg)}
+.vinyl-stage.is-playing .vinyl-arm{transform:rotate(2deg)}
+.vinyl-disc{will-change:transform}
+.music-main-controls{gap:13px;margin:15px 0 17px}
+.music-mode-button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;font-size:17px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.music-mode-button.active{color:var(--lime);border-color:#d4f34a70;background:#d4f34a12;box-shadow:0 0 16px #d4f34a12}
+.music-main-controls .music-control{width:38px;height:38px}
+.music-main-controls .music-play{width:54px;height:54px}
+.focus-music-section .music-track-list{max-height:380px;overflow:auto;padding-right:3px;overscroll-behavior:contain}
+.focus-music-section .music-empty{min-height:185px}
+.focus-music-section .music-footnote{margin-top:12px}
+.focus-music-section .music-progress{margin-top:17px}
+.focus-music-section .music-volume{padding-top:13px}
+@media(max-width:850px){.focus-music-section .music-layout{grid-template-columns:1fr}.focus-music-section .vinyl-player-panel,.focus-music-section .music-playlist-panel{min-height:unset}.focus-music-section .vinyl-stage{width:min(76vw,250px)}}
+@media(max-width:560px){.focus-music-section{padding:15px;margin-top:17px}.focus-music-heading{align-items:flex-start;flex-direction:column}.focus-music-heading .music-add-button{align-self:flex-start}.focus-music-section .vinyl-player-panel,.focus-music-section .music-playlist-panel{padding:16px}.focus-music-section .music-track-info h2{font-size:18px}.focus-music-section .music-controls{gap:9px}.focus-music-section .music-main-controls .music-control{width:35px;height:35px}.focus-music-section .music-main-controls .music-play{width:49px;height:49px}.focus-music-section .music-mode-button{width:31px;height:31px}}

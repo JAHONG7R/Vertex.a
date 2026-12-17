@@ -693,7 +693,6 @@ function goTo(page) {
     habits: 'ODATLAR',
     planner: 'REJALASHTIRUVCHI',
     pomodoro: 'FOKUS TAYMERI',
-    music: 'MUSIQA',
     analytics: 'TAHLIL',
     achievements: 'YUTUQLAR',
     settings: 'SOZLAMALAR'
@@ -701,8 +700,7 @@ function goTo(page) {
   $('#pageCrumb').textContent = names[page] || page.toUpperCase();
   $('#sidebar').classList.remove('open');
   if (page === 'planner') renderPlanner();
-  if (page === 'pomodoro') renderTimer();
-  if (page === 'music') renderMusicPlaylist();
+  if (page === 'pomodoro') { renderTimer(); renderMusicPlaylist(); }
   if (page === 'analytics') renderAnalytics();
   if (page === 'achievements') renderAchievements();
   if (page === 'settings') renderSettings();
@@ -2135,7 +2133,7 @@ function resetAll() {
 /* ==============================
    VERTEX MUSIC PLAYER
 ============================== */
-const musicState = { tracks: [], index: -1 };
+const musicState = { tracks: [], index: -1, shuffle: false, repeat: 'off' };
 function musicClock(seconds) {
   if (!Number.isFinite(seconds)) return '00:00';
   const n = Math.max(0, Math.floor(seconds));
@@ -2172,7 +2170,22 @@ function loadMusicTrack(index, autoplay = false) {
 function updateMusicPlayState() {
   const playing = !$('#vertexAudio').paused;
   $('#musicPlay').textContent = playing ? 'Ⅱ' : '▶';
+  $('#musicPlay').setAttribute('aria-label', playing ? 'Pauza' : 'Ijro etish');
   $('#vinylDisc').classList.toggle('spinning', playing);
+  const stage = $('#vinylDisc').closest('.vinyl-stage');
+  if (stage) stage.classList.toggle('is-playing', playing);
+}
+function playNextMusicTrack(autoplay = true) {
+  if (!musicState.tracks.length) return;
+  let next = musicState.index + 1;
+  if (musicState.shuffle && musicState.tracks.length > 1) {
+    const choices = musicState.tracks.map((_, i) => i).filter(i => i !== musicState.index);
+    next = choices[Math.floor(Math.random() * choices.length)];
+  } else if (next >= musicState.tracks.length) {
+    if (musicState.repeat === 'all') next = 0;
+    else return;
+  }
+  loadMusicTrack(next, autoplay);
 }
 function initMusicPlayer() {
   const audio = $('#vertexAudio');
@@ -2196,15 +2209,33 @@ function initMusicPlayer() {
     if (musicState.index < 0) { if (musicState.tracks.length) loadMusicTrack(0, true); else notify('Avval audio fayl qo‘shing.'); return; }
     if (audio.paused) audio.play().catch(() => notify('Audio ijrosini boshlash uchun yana bosing.')); else audio.pause();
   });
-  $('#musicPrev').addEventListener('click', () => loadMusicTrack(musicState.index - 1, true));
-  $('#musicNext').addEventListener('click', () => loadMusicTrack(musicState.index + 1, true));
+  $('#musicPrev').addEventListener('click', () => {
+    if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+    loadMusicTrack(musicState.index - 1, true);
+  });
+  $('#musicNext').addEventListener('click', () => playNextMusicTrack(true));
+  $('#musicShuffle').addEventListener('click', () => {
+    musicState.shuffle = !musicState.shuffle;
+    $('#musicShuffle').classList.toggle('active', musicState.shuffle);
+    $('#musicShuffle').setAttribute('aria-pressed', String(musicState.shuffle));
+    notify(musicState.shuffle ? 'Aralashtirib ijro yoqildi.' : 'Aralashtirib ijro o‘chirildi.');
+  });
+  $('#musicRepeat').addEventListener('click', () => {
+    musicState.repeat = musicState.repeat === 'off' ? 'all' : musicState.repeat === 'all' ? 'one' : 'off';
+    const labels = { off: 'Takrorlash o‘chiq', all: 'Playlist takrorlanadi', one: 'Bitta trek takrorlanadi' };
+    $('#musicRepeat').classList.toggle('active', musicState.repeat !== 'off');
+    $('#musicRepeat').textContent = musicState.repeat === 'one' ? '↻¹' : '↻';
+    $('#musicRepeat').title = labels[musicState.repeat];
+    $('#musicRepeat').setAttribute('aria-label', labels[musicState.repeat]);
+    $('#musicRepeat').setAttribute('aria-pressed', String(musicState.repeat !== 'off'));
+  });
   $('#musicSeek').addEventListener('input', event => { if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = Number(event.target.value) / 1000 * audio.duration; });
   $('#musicVolume').addEventListener('input', event => { audio.volume = Number(event.target.value) / 100; $('#musicVolumeValue').textContent = `${event.target.value}%`; });
   audio.volume = .7;
   audio.addEventListener('timeupdate', () => { $('#musicCurrentTime').textContent = musicClock(audio.currentTime); if (audio.duration) $('#musicSeek').value = Math.round(audio.currentTime / audio.duration * 1000); });
   audio.addEventListener('loadedmetadata', () => { $('#musicDuration').textContent = musicClock(audio.duration); });
   audio.addEventListener('play', updateMusicPlayState); audio.addEventListener('pause', updateMusicPlayState);
-  audio.addEventListener('ended', () => { if (musicState.tracks.length > 1) loadMusicTrack(musicState.index + 1, true); else updateMusicPlayState(); });
+  audio.addEventListener('ended', () => { if (musicState.repeat === 'one') { audio.currentTime = 0; audio.play().catch(() => updateMusicPlayState()); } else if (musicState.tracks.length > 1 && (musicState.repeat === 'all' || musicState.index < musicState.tracks.length - 1 || musicState.shuffle)) playNextMusicTrack(true); else updateMusicPlayState(); });
   $('#musicClear').addEventListener('click', () => { audio.pause(); musicState.tracks.forEach(track => URL.revokeObjectURL(track.url)); musicState.tracks = []; musicState.index = -1; audio.removeAttribute('src'); $('#musicTrackTitle').textContent = 'Trek tanlanmagan'; $('#musicTrackArtist').textContent = 'YOUR LIBRARY'; $('#musicTrackHint').textContent = 'MP3 yoki boshqa audio fayllarni qo‘shing.'; $('#musicCurrentTime').textContent = $('#musicDuration').textContent = '00:00'; $('#musicSeek').value = 0; updateMusicPlayState(); renderMusicPlaylist(); });
 }
 
